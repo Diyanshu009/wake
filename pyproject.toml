@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wake-tia"
+version = "0.1.0"
+description = "Static change-impact analysis and test selection for Python packages"
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "Diyanshu Goli" }]
+dependencies = []
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Framework :: Pytest",
+  "Topic :: Software Development :: Testing",
+]
+
+[project.optional-dependencies]
+trace = ["pytest>=7"]
+
+[project.scripts]
+wake = "wake.cli:main"
+
+[tool.setuptools]
+packages = ["wake"]

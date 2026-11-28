@@ -3,8 +3,9 @@
 **Which tests can a change break?** wake statically analyzes a Python package, builds a function-level dependency graph from source, and selects only the tests that can reach the code you changed.
 
 ```sh
-python -m pytest $(python -m wake select mypkg --base main)
-python -m wake impact mypkg mypkg.core.parse     # tests that can reach one function
+pip install wake-tia     # once published; until then: pip install -e .
+python -m pytest $(wake select mypkg --base main)
+wake impact mypkg mypkg.core.parse     # tests that can reach one function
 ```
 
 The analysis is static: no instrumented test run is needed to decide what to run. It is evaluated against dynamic ground truth on a real codebase (networkx: 583 modules, 8,051 definitions, 10,117 tests).

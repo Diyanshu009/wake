@@ -1,0 +1,2 @@
+[console_scripts]
+wake = wake.cli:main

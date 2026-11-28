@@ -1,0 +1,20 @@
+# Run only the tests affected by a pull request, using wake.
+# Copy to .github/workflows/affected-tests.yml in your repository.
+name: affected tests
+on: pull_request
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }            # wake needs the base commit to diff against
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: pip install -e . pytest wake-tia
+      - name: Select tests
+        run: |
+          wake select mypkg --base origin/${{ github.base_ref }} > selected.txt
+          echo "Selected $(wc -l < selected.txt) tests"
+      - name: Run selected tests
+        run: |
+          if [ -s selected.txt ]; then python -m pytest $(cat selected.txt); else echo "No affected tests"; fi

@@ -1,0 +1,16 @@
+LICENSE
+README.md
+pyproject.toml
+tests/test_wake.py
+wake/__init__.py
+wake/__main__.py
+wake/analyze.py
+wake/cli.py
+wake/select.py
+wake/trace_plugin.py
+wake_tia.egg-info/PKG-INFO
+wake_tia.egg-info/SOURCES.txt
+wake_tia.egg-info/dependency_links.txt
+wake_tia.egg-info/entry_points.txt
+wake_tia.egg-info/requires.txt
+wake_tia.egg-info/top_level.txt
