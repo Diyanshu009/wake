@@ -78,6 +78,10 @@ Same pipeline on three more packages installed in the environment. jsonschema an
 3. Fallback rules differ sharply in cost. The *instance* rule adds 6.4 points of safety for 3.9 points of selection. *Attr-by-name* adds the most safety but costs the most.
 4. A dynamic oracle needs only 1.9% of tests, so there is a lot of room left between 91.6%-safe/26.9% and that.
 
+## Related work
+- **NameRTS** (Wang, Pradel, Liu, arXiv:2605.25356, May 2026) is a closely related, mostly static Python test-selection technique that also uses some runtime evidence. It was evaluated on 500 commits from 10 projects. wake hasn't been compared with it yet; that comparison is the main open step.
+- **Legunsen et al.** (FSE 2016) studied static vs. dynamic regression test selection for Java.
+
 ## Limitations
 - Four codebases, all libraries; no applications or monorepos yet.
 - Ground truth = tests that *executed* f. A change to f can also affect tests that don't execute it (e.g. changing a default value read elsewhere, or class attributes). Module-level edits make `select` fall back to running everything.
