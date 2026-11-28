@@ -1,0 +1,572 @@
+{
+  "package": "jsonschema",
+  "modules": 37,
+  "defs": 730,
+  "test_items": 425,
+  "functions_evaluated": 182,
+  "parse_seconds": 0.07275312799998801,
+  "unmatched_trace_entries": 47,
+  "ideal_mean_selected": 0.07844861021331609,
+  "ideal_mean_test_time": 0.05721023698121068,
+  "strategies": [
+    {
+      "strategy": "file-level (import graph)",
+      "safe_functions": 0.978021978021978,
+      "mean_recall": 0.978021978021978,
+      "mean_selected": 0.8884938590820943,
+      "median_selected": 1.0,
+      "mean_test_time": 0.9335030271138737,
+      "build_seconds": 0.0035939130000315345,
+      "worst_misses": [
+        [
+          "jsonschema.cli._CannotLoadFile",
+          1,
+          1
+        ],
+        [
+          "jsonschema.cli._Outputter",
+          1,
+          1
+        ],
+        [
+          "jsonschema.cli._PlainFormatter",
+          1,
+          1
+        ],
+        [
+          "jsonschema.cli._PrettyFormatter",
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "strategy": "function-level, precise",
+      "safe_functions": 0.4340659340659341,
+      "mean_recall": 0.5264126873639041,
+      "mean_selected": 0.22367162249515193,
+      "median_selected": 0.1011764705882353,
+      "mean_test_time": 0.16176707388507539,
+      "build_seconds": 0.11791854500000909,
+      "worst_misses": [
+        [
+          "jsonschema.validators.create.<locals>.Validator.__attrs_post_init__",
+          306,
+          306
+        ],
+        [
+          "jsonschema.validators.create.<locals>.Validator.iter_errors",
+          247,
+          247
+        ],
+        [
+          "jsonschema._types.TypeChecker.is_type",
+          226,
+          226
+        ],
+        [
+          "jsonschema.validators.create.<locals>.Validator.is_type",
+          223,
+          223
+        ],
+        [
+          "jsonschema._utils.URIDict.__getitem__",
+          196,
+          196
+        ],
+        [
+          "jsonschema._utils.URIDict.normalize",
+          196,
+          196
+        ],
+        [
+          "jsonschema.exceptions._Error._set",
+          174,
+          174
+        ],
+        [
+          "jsonschema.validators.create.<locals>.Validator.descend",
+          166,
+          166
+        ],
+        [
+          "jsonschema.validators.create.<locals>.Validator.check_schema",
+          130,
+          130
+        ],
+        [
+          "jsonschema.validators.create.<locals>.Validator._validate_reference",
+          125,
+          125
+        ],
+        [
+          "jsonschema._legacy_keywords.ignore_ref_siblings",
+          102,
+          143
+        ],
+        [
+          "jsonschema.validators.create.<locals>.Validator.validate",
+          67,
+          67
+        ],
+        [
+          "jsonschema._utils.URIDict.__iter__",
+          57,
+          57
+        ],
+        [
+          "jsonschema.exceptions._Error.__repr__",
+          57,
+          57
+        ],
+        [
+          "jsonschema.validators.validator_for",
+          52,
+          208
+        ]
+      ],
+      "unmapped_items": 0,
+      "edges": 4800
+    },
+    {
+      "strategy": "+ implicit dunders",
+      "safe_functions": 0.5274725274725275,
+      "mean_recall": 0.6304718934639265,
+      "mean_selected": 0.2957983193277311,
+      "median_selected": 0.17882352941176471,
+      "mean_test_time": 0.20733663626203058,
+      "build_seconds": 0.13938253800000666,
+      "worst_misses": [
+        [
+          "jsonschema.validators.create.<locals>.Validator.__attrs_post_init__",
+          306,
+          306
+        ],
+        [
+          "jsonschema.validators.create.<locals>.Validator.iter_errors",
+          247,
+          247
+        ],
+        [
+          "jsonschema._types.TypeChecker.is_type",
+          226,
+          226
+        ],
+        [
+          "jsonschema.validators.create.<locals>.Validator.is_type",
+          223,
+          223
+        ],
+        [
+          "jsonschema.exceptions._Error._set",
+          174,
+          174
+        ],
+        [
+          "jsonschema.validators.create.<locals>.Validator.descend",
+          166,
+          166
+        ],
+        [
+          "jsonschema.validators.create.<locals>.Validator.check_schema",
+          130,
+          130
+        ],
+        [
+          "jsonschema.validators.create.<locals>.Validator._validate_reference",
+          125,
+          125
+        ],
+        [
+          "jsonschema._legacy_keywords.ignore_ref_siblings",
+          102,
+          143
+        ],
+        [
+          "jsonschema.validators.create.<locals>.Validator.validate",
+          67,
+          67
+        ],
+        [
+          "jsonschema.validators.validator_for",
+          52,
+          208
+        ],
+        [
+          "jsonschema._utils.ensure_list",
+          49,
+          195
+        ],
+        [
+          "jsonschema.cli._Outputter.load",
+          43,
+          43
+        ],
+        [
+          "jsonschema.validators.create.<locals>.Validator.evolve",
+          42,
+          176
+        ],
+        [
+          "jsonschema._keywords.type",
+          37,
+          164
+        ]
+      ],
+      "unmapped_items": 0,
+      "edges": 8336
+    },
+    {
+      "strategy": "+ instance dunders",
+      "safe_functions": 0.521978021978022,
+      "mean_recall": 0.6237439275522871,
+      "mean_selected": 0.2653910795087266,
+      "median_selected": 0.17882352941176471,
+      "mean_test_time": 0.19012648849110048,
+      "build_seconds": 0.11720650200004457,
+      "worst_misses": [
+        [
+          "jsonschema.validators.create.<locals>.Validator.__attrs_post_init__",
+          306,
+          306
+        ],
+        [
+          "jsonschema.validators.create.<locals>.Validator.iter_errors",
+          247,
+          247
+        ],
+        [
+          "jsonschema._types.TypeChecker.is_type",
+          226,
+          226
+        ],
+        [
+          "jsonschema.validators.create.<locals>.Validator.is_type",
+          223,
+          223
+        ],
+        [
+          "jsonschema.exceptions._Error._set",
+          174,
+          174
+        ],
+        [
+          "jsonschema.validators.create.<locals>.Validator.descend",
+          166,
+          166
+        ],
+        [
+          "jsonschema.validators.create.<locals>.Validator.check_schema",
+          130,
+          130
+        ],
+        [
+          "jsonschema.validators.create.<locals>.Validator._validate_reference",
+          125,
+          125
+        ],
+        [
+          "jsonschema._legacy_keywords.ignore_ref_siblings",
+          102,
+          143
+        ],
+        [
+          "jsonschema.validators.create.<locals>.Validator.validate",
+          67,
+          67
+        ],
+        [
+          "jsonschema.validators.validator_for",
+          52,
+          208
+        ],
+        [
+          "jsonschema._utils.ensure_list",
+          49,
+          195
+        ],
+        [
+          "jsonschema.cli._Outputter.load",
+          43,
+          43
+        ],
+        [
+          "jsonschema.validators.create.<locals>.Validator.evolve",
+          42,
+          176
+        ],
+        [
+          "jsonschema._keywords.type",
+          37,
+          164
+        ]
+      ],
+      "unmapped_items": 0,
+      "edges": 5258
+    },
+    {
+      "strategy": "+ attribute-by-name",
+      "safe_functions": 0.7527472527472527,
+      "mean_recall": 0.7941097892113382,
+      "mean_selected": 0.48279250161603104,
+      "median_selected": 0.7364705882352941,
+      "mean_test_time": 0.29705331373094734,
+      "build_seconds": 0.12390517200003615,
+      "worst_misses": [
+        [
+          "jsonschema.validators.create.<locals>.Validator.__attrs_post_init__",
+          306,
+          306
+        ],
+        [
+          "jsonschema._utils.URIDict.__getitem__",
+          196,
+          196
+        ],
+        [
+          "jsonschema._utils.URIDict.normalize",
+          194,
+          196
+        ],
+        [
+          "jsonschema._legacy_keywords.ignore_ref_siblings",
+          102,
+          143
+        ],
+        [
+          "jsonschema._utils.URIDict.__iter__",
+          57,
+          57
+        ],
+        [
+          "jsonschema.exceptions._Error.__repr__",
+          57,
+          57
+        ],
+        [
+          "jsonschema._utils.URIDict.__setitem__",
+          43,
+          45
+        ],
+        [
+          "jsonschema.__getattr__",
+          36,
+          36
+        ],
+        [
+          "jsonschema.exceptions.__getattr__",
+          35,
+          35
+        ],
+        [
+          "jsonschema.validators.__getattr__",
+          35,
+          35
+        ],
+        [
+          "jsonschema.exceptions._Error.__str__",
+          19,
+          19
+        ],
+        [
+          "jsonschema.exceptions._pretty",
+          17,
+          17
+        ],
+        [
+          "jsonschema._legacy_keywords.type_draft3",
+          16,
+          31
+        ],
+        [
+          "jsonschema._utils.format_as_index",
+          16,
+          16
+        ],
+        [
+          "jsonschema._format.is_regex",
+          7,
+          7
+        ]
+      ],
+      "unmapped_items": 0,
+      "edges": 5640
+    },
+    {
+      "strategy": "+ implicit + instance",
+      "safe_functions": 0.532967032967033,
+      "mean_recall": 0.6359663989584321,
+      "mean_selected": 0.30840336134453783,
+      "median_selected": 0.17882352941176471,
+      "mean_test_time": 0.2129985607288034,
+      "build_seconds": 0.1328058329999635,
+      "worst_misses": [
+        [
+          "jsonschema.validators.create.<locals>.Validator.__attrs_post_init__",
+          306,
+          306
+        ],
+        [
+          "jsonschema.validators.create.<locals>.Validator.iter_errors",
+          247,
+          247
+        ],
+        [
+          "jsonschema._types.TypeChecker.is_type",
+          226,
+          226
+        ],
+        [
+          "jsonschema.validators.create.<locals>.Validator.is_type",
+          223,
+          223
+        ],
+        [
+          "jsonschema.exceptions._Error._set",
+          174,
+          174
+        ],
+        [
+          "jsonschema.validators.create.<locals>.Validator.descend",
+          166,
+          166
+        ],
+        [
+          "jsonschema.validators.create.<locals>.Validator.check_schema",
+          130,
+          130
+        ],
+        [
+          "jsonschema.validators.create.<locals>.Validator._validate_reference",
+          125,
+          125
+        ],
+        [
+          "jsonschema._legacy_keywords.ignore_ref_siblings",
+          102,
+          143
+        ],
+        [
+          "jsonschema.validators.create.<locals>.Validator.validate",
+          67,
+          67
+        ],
+        [
+          "jsonschema.validators.validator_for",
+          52,
+          208
+        ],
+        [
+          "jsonschema._utils.ensure_list",
+          49,
+          195
+        ],
+        [
+          "jsonschema.cli._Outputter.load",
+          43,
+          43
+        ],
+        [
+          "jsonschema.validators.create.<locals>.Validator.evolve",
+          42,
+          176
+        ],
+        [
+          "jsonschema._keywords.type",
+          37,
+          164
+        ]
+      ],
+      "unmapped_items": 0,
+      "edges": 8718
+    },
+    {
+      "strategy": "function-level, all fallbacks",
+      "safe_functions": 0.8681318681318682,
+      "mean_recall": 0.9091941379691564,
+      "mean_selected": 0.5893859082094376,
+      "median_selected": 0.7364705882352941,
+      "mean_test_time": 0.36805602640052776,
+      "build_seconds": 0.1429121710000345,
+      "worst_misses": [
+        [
+          "jsonschema.validators.create.<locals>.Validator.__attrs_post_init__",
+          306,
+          306
+        ],
+        [
+          "jsonschema._legacy_keywords.ignore_ref_siblings",
+          102,
+          143
+        ],
+        [
+          "jsonschema.__getattr__",
+          36,
+          36
+        ],
+        [
+          "jsonschema.exceptions.__getattr__",
+          35,
+          35
+        ],
+        [
+          "jsonschema.validators.__getattr__",
+          35,
+          35
+        ],
+        [
+          "jsonschema._legacy_keywords.type_draft3",
+          16,
+          31
+        ],
+        [
+          "jsonschema._format.is_regex",
+          7,
+          7
+        ],
+        [
+          "jsonschema._legacy_keywords.items_draft6_draft7_draft201909",
+          7,
+          9
+        ],
+        [
+          "jsonschema._types.is_array",
+          6,
+          72
+        ],
+        [
+          "jsonschema._types.is_integer",
+          6,
+          60
+        ],
+        [
+          "jsonschema._types.is_number",
+          6,
+          43
+        ],
+        [
+          "jsonschema._types.is_string",
+          6,
+          57
+        ],
+        [
+          "jsonschema._legacy_keywords.properties_draft3",
+          4,
+          15
+        ],
+        [
+          "jsonschema._legacy_keywords.dependencies_draft4_draft6_draft7",
+          2,
+          4
+        ],
+        [
+          "jsonschema._legacy_keywords.items_draft3_draft4",
+          2,
+          11
+        ]
+      ],
+      "unmapped_items": 0,
+      "edges": 9552
+    }
+  ]
+}

@@ -1,0 +1,627 @@
+{
+  "package": "joblib",
+  "modules": 70,
+  "defs": 1342,
+  "test_items": 1534,
+  "functions_evaluated": 451,
+  "parse_seconds": 0.16862201800000776,
+  "unmatched_trace_entries": 3,
+  "ideal_mean_selected": 0.08085176501877618,
+  "ideal_mean_test_time": 0.2050467830681909,
+  "strategies": [
+    {
+      "strategy": "file-level (import graph)",
+      "safe_functions": 0.9423503325942351,
+      "mean_recall": 0.9423503325942351,
+      "mean_selected": 0.941617497839077,
+      "median_selected": 0.999348109517601,
+      "mean_test_time": 0.9409454382266134,
+      "build_seconds": 0.0313826400000039,
+      "worst_misses": [
+        [
+          "joblib.externals.loky.backend.synchronize.SemLock.__enter__",
+          211,
+          211
+        ],
+        [
+          "joblib.externals.loky.backend.synchronize.SemLock.__exit__",
+          211,
+          211
+        ],
+        [
+          "joblib.externals.loky.backend.popen_loky_posix.Popen.poll",
+          180,
+          180
+        ],
+        [
+          "joblib.externals.loky.backend.synchronize.BoundedSemaphore.__init__",
+          106,
+          106
+        ],
+        [
+          "joblib.externals.loky.backend.synchronize.SemLock.__init__",
+          106,
+          106
+        ],
+        [
+          "joblib.externals.loky.backend.synchronize.SemLock._make_methods",
+          106,
+          106
+        ],
+        [
+          "joblib.externals.loky.backend.synchronize.SemLock._make_name",
+          106,
+          106
+        ],
+        [
+          "joblib.externals.loky.backend.synchronize.SemLock._cleanup",
+          105,
+          105
+        ],
+        [
+          "joblib.externals.loky.backend.fork_exec.fork_exec",
+          104,
+          104
+        ],
+        [
+          "joblib.externals.loky.backend.popen_loky_posix.Popen.__init__",
+          104,
+          104
+        ],
+        [
+          "joblib.externals.loky.backend.popen_loky_posix.Popen._launch",
+          104,
+          104
+        ],
+        [
+          "joblib.externals.loky.backend.popen_loky_posix.Popen.duplicate_for_child",
+          104,
+          104
+        ],
+        [
+          "joblib.externals.loky.backend.popen_loky_posix._DupFd.__init__",
+          104,
+          104
+        ],
+        [
+          "joblib.externals.loky.backend.synchronize.SemLock.__getstate__",
+          104,
+          104
+        ],
+        [
+          "joblib.externals.loky.backend.synchronize.Lock.__init__",
+          101,
+          101
+        ]
+      ]
+    },
+    {
+      "strategy": "function-level, precise",
+      "safe_functions": 0.08869179600886919,
+      "mean_recall": 0.16393966843146118,
+      "mean_selected": 0.020564181581130735,
+      "median_selected": 0.0,
+      "mean_test_time": 0.030517575543675627,
+      "build_seconds": 0.27293622599995615,
+      "worst_misses": [
+        [
+          "joblib.parallel.Parallel._initialize_backend",
+          621,
+          621
+        ],
+        [
+          "joblib.parallel.Parallel.__call__",
+          607,
+          607
+        ],
+        [
+          "joblib.parallel.Parallel._reset_run_tracking",
+          607,
+          607
+        ],
+        [
+          "joblib.parallel.Parallel._get_batch_size",
+          605,
+          605
+        ],
+        [
+          "joblib.hashing.Hasher.hash",
+          561,
+          561
+        ],
+        [
+          "joblib.hashing.Hasher.save",
+          561,
+          561
+        ],
+        [
+          "joblib.hashing.NumpyHasher.save",
+          561,
+          561
+        ],
+        [
+          "joblib.parallel.Parallel.print_progress",
+          546,
+          546
+        ],
+        [
+          "joblib.hashing.Hasher.memoize",
+          535,
+          535
+        ],
+        [
+          "joblib.parallel.Parallel._print",
+          434,
+          434
+        ],
+        [
+          "joblib.parallel.Parallel._terminate_and_reset",
+          408,
+          408
+        ],
+        [
+          "joblib._parallel_backends.ParallelBackendBase.in_main_thread",
+          388,
+          388
+        ],
+        [
+          "joblib.hashing.Hasher._batch_setitems",
+          376,
+          376
+        ],
+        [
+          "joblib._parallel_backends.ParallelBackendBase.stop_call",
+          371,
+          371
+        ],
+        [
+          "joblib._parallel_backends.ParallelBackendBase.start_call",
+          370,
+          370
+        ]
+      ],
+      "unmapped_items": 0,
+      "edges": 2603
+    },
+    {
+      "strategy": "+ implicit dunders",
+      "safe_functions": 0.35920177383592017,
+      "mean_recall": 0.3801497718556925,
+      "mean_selected": 0.31214424269405666,
+      "median_selected": 0.0,
+      "mean_test_time": 0.32541764058591616,
+      "build_seconds": 0.35724319899998136,
+      "worst_misses": [
+        [
+          "joblib.hashing.Hasher.hash",
+          561,
+          561
+        ],
+        [
+          "joblib.hashing.Hasher.save",
+          561,
+          561
+        ],
+        [
+          "joblib.hashing.NumpyHasher.save",
+          561,
+          561
+        ],
+        [
+          "joblib.hashing.Hasher.memoize",
+          535,
+          535
+        ],
+        [
+          "joblib._parallel_backends.ParallelBackendBase.in_main_thread",
+          388,
+          388
+        ],
+        [
+          "joblib.hashing.Hasher._batch_setitems",
+          376,
+          376
+        ],
+        [
+          "joblib._parallel_backends.ParallelBackendBase.stop_call",
+          371,
+          371
+        ],
+        [
+          "joblib._parallel_backends.ParallelBackendBase.start_call",
+          370,
+          370
+        ],
+        [
+          "joblib._parallel_backends.ParallelBackendBase.get_nested_backend",
+          357,
+          357
+        ],
+        [
+          "joblib.parallel.BatchCompletionCallBack.register_job",
+          357,
+          357
+        ],
+        [
+          "joblib._parallel_backends.ParallelBackendBase.retrieval_context",
+          354,
+          354
+        ],
+        [
+          "joblib.parallel.BatchCompletionCallBack._return_or_raise",
+          342,
+          342
+        ],
+        [
+          "joblib.parallel.BatchCompletionCallBack.get_result",
+          342,
+          342
+        ],
+        [
+          "joblib.parallel.BatchCompletionCallBack.get_status",
+          336,
+          336
+        ],
+        [
+          "joblib._parallel_backends.ParallelBackendBase.compute_batch_size",
+          333,
+          333
+        ]
+      ],
+      "unmapped_items": 0,
+      "edges": 23471
+    },
+    {
+      "strategy": "+ instance dunders",
+      "safe_functions": 0.2017738359201774,
+      "mean_recall": 0.29307922276901777,
+      "mean_selected": 0.06619651534905772,
+      "median_selected": 0.0,
+      "mean_test_time": 0.10033614921506985,
+      "build_seconds": 0.2673706069999753,
+      "worst_misses": [
+        [
+          "joblib.hashing.Hasher.hash",
+          561,
+          561
+        ],
+        [
+          "joblib.hashing.Hasher.save",
+          561,
+          561
+        ],
+        [
+          "joblib.hashing.NumpyHasher.save",
+          561,
+          561
+        ],
+        [
+          "joblib.hashing.Hasher.memoize",
+          535,
+          535
+        ],
+        [
+          "joblib._parallel_backends.ParallelBackendBase.in_main_thread",
+          388,
+          388
+        ],
+        [
+          "joblib.hashing.Hasher._batch_setitems",
+          376,
+          376
+        ],
+        [
+          "joblib._parallel_backends.ParallelBackendBase.stop_call",
+          371,
+          371
+        ],
+        [
+          "joblib._parallel_backends.ParallelBackendBase.start_call",
+          370,
+          370
+        ],
+        [
+          "joblib._parallel_backends.ParallelBackendBase.get_nested_backend",
+          357,
+          357
+        ],
+        [
+          "joblib.parallel.BatchCompletionCallBack.register_job",
+          357,
+          357
+        ],
+        [
+          "joblib._parallel_backends.ParallelBackendBase.retrieval_context",
+          354,
+          354
+        ],
+        [
+          "joblib.parallel.BatchCompletionCallBack._return_or_raise",
+          342,
+          342
+        ],
+        [
+          "joblib.parallel.BatchCompletionCallBack.get_result",
+          342,
+          342
+        ],
+        [
+          "joblib.parallel.BatchCompletionCallBack.get_status",
+          336,
+          336
+        ],
+        [
+          "joblib._parallel_backends.ParallelBackendBase.compute_batch_size",
+          333,
+          333
+        ]
+      ],
+      "unmapped_items": 0,
+      "edges": 3557
+    },
+    {
+      "strategy": "+ attribute-by-name",
+      "safe_functions": 0.6784922394678492,
+      "mean_recall": 0.7235231363565239,
+      "mean_selected": 0.5732068675433702,
+      "median_selected": 0.9282920469361148,
+      "mean_test_time": 0.5400690905791519,
+      "build_seconds": 0.30716146000003164,
+      "worst_misses": [
+        [
+          "joblib.parallel.Parallel._initialize_backend",
+          611,
+          621
+        ],
+        [
+          "joblib.parallel.Parallel.__call__",
+          607,
+          607
+        ],
+        [
+          "joblib.parallel.Parallel._reset_run_tracking",
+          607,
+          607
+        ],
+        [
+          "joblib.parallel.Parallel._get_batch_size",
+          605,
+          605
+        ],
+        [
+          "joblib.parallel.Parallel.print_progress",
+          546,
+          546
+        ],
+        [
+          "joblib.hashing.Hasher.memoize",
+          535,
+          535
+        ],
+        [
+          "joblib.parallel.Parallel._print",
+          431,
+          434
+        ],
+        [
+          "joblib.hashing.Hasher._batch_setitems",
+          376,
+          376
+        ],
+        [
+          "joblib._parallel_backends.ParallelBackendBase.start_call",
+          370,
+          370
+        ],
+        [
+          "joblib.parallel.Parallel._get_outputs",
+          370,
+          370
+        ],
+        [
+          "joblib.parallel.Parallel._start",
+          370,
+          370
+        ],
+        [
+          "joblib.parallel.Parallel.dispatch_one_batch",
+          370,
+          370
+        ],
+        [
+          "joblib._utils.eval_",
+          364,
+          379
+        ],
+        [
+          "joblib._utils.eval_expr",
+          364,
+          382
+        ],
+        [
+          "joblib._utils.limit.<locals>.decorator.<locals>.wrapper",
+          364,
+          379
+        ]
+      ],
+      "unmapped_items": 0,
+      "edges": 5203
+    },
+    {
+      "strategy": "+ implicit + instance",
+      "safe_functions": 0.37472283813747226,
+      "mean_recall": 0.3967704611699131,
+      "mean_selected": 0.32346921371311615,
+      "median_selected": 0.0,
+      "mean_test_time": 0.33719110164185934,
+      "build_seconds": 0.29374869700001227,
+      "worst_misses": [
+        [
+          "joblib.hashing.Hasher.hash",
+          561,
+          561
+        ],
+        [
+          "joblib.hashing.Hasher.save",
+          561,
+          561
+        ],
+        [
+          "joblib.hashing.NumpyHasher.save",
+          561,
+          561
+        ],
+        [
+          "joblib.hashing.Hasher.memoize",
+          535,
+          535
+        ],
+        [
+          "joblib._parallel_backends.ParallelBackendBase.in_main_thread",
+          388,
+          388
+        ],
+        [
+          "joblib.hashing.Hasher._batch_setitems",
+          376,
+          376
+        ],
+        [
+          "joblib._parallel_backends.ParallelBackendBase.stop_call",
+          371,
+          371
+        ],
+        [
+          "joblib._parallel_backends.ParallelBackendBase.start_call",
+          370,
+          370
+        ],
+        [
+          "joblib._parallel_backends.ParallelBackendBase.get_nested_backend",
+          357,
+          357
+        ],
+        [
+          "joblib.parallel.BatchCompletionCallBack.register_job",
+          357,
+          357
+        ],
+        [
+          "joblib._parallel_backends.ParallelBackendBase.retrieval_context",
+          354,
+          354
+        ],
+        [
+          "joblib.parallel.BatchCompletionCallBack._return_or_raise",
+          342,
+          342
+        ],
+        [
+          "joblib.parallel.BatchCompletionCallBack.get_result",
+          342,
+          342
+        ],
+        [
+          "joblib.parallel.BatchCompletionCallBack.get_status",
+          336,
+          336
+        ],
+        [
+          "joblib._parallel_backends.ParallelBackendBase.compute_batch_size",
+          333,
+          333
+        ]
+      ],
+      "unmapped_items": 0,
+      "edges": 23967
+    },
+    {
+      "strategy": "function-level, all fallbacks",
+      "safe_functions": 0.9490022172949002,
+      "mean_recall": 0.9492852762183328,
+      "mean_selected": 0.8714272498894243,
+      "median_selected": 1.0,
+      "mean_test_time": 0.8739641581685523,
+      "build_seconds": 0.333433446000015,
+      "worst_misses": [
+        [
+          "joblib.hashing.Hasher.memoize",
+          535,
+          535
+        ],
+        [
+          "joblib.hashing.Hasher._batch_setitems",
+          376,
+          376
+        ],
+        [
+          "joblib.externals.loky._base.Future._invoke_callbacks",
+          211,
+          211
+        ],
+        [
+          "joblib.externals.loky.backend._make_name",
+          177,
+          177
+        ],
+        [
+          "joblib.externals.loky.backend._posix_reduction.DupFd",
+          104,
+          104
+        ],
+        [
+          "joblib.externals.loky.backend._posix_reduction.reduce_connection",
+          104,
+          104
+        ],
+        [
+          "joblib.externals.loky.backend.process.LokyProcess._Popen",
+          104,
+          104
+        ],
+        [
+          "joblib.externals.loky.reusable_executor._ReusablePoolExecutor._setup_queues",
+          101,
+          101
+        ],
+        [
+          "joblib.externals.loky.backend.queues.Queue._feed",
+          99,
+          99
+        ],
+        [
+          "joblib.externals.loky.backend.queues.Queue._start_thread",
+          99,
+          99
+        ],
+        [
+          "joblib._parallel_backends.ThreadingBackend._get_pool",
+          94,
+          94
+        ],
+        [
+          "joblib.pool.PicklingPool._setup_queues",
+          86,
+          86
+        ],
+        [
+          "joblib.compressor.BinaryZlibFile.writable",
+          41,
+          47
+        ],
+        [
+          "joblib.compressor.BinaryZlibFile.readinto",
+          33,
+          33
+        ],
+        [
+          "joblib.pool.CustomizablePicklingQueue.__getstate__",
+          11,
+          11
+        ]
+      ],
+      "unmapped_items": 0,
+      "edges": 26566
+    }
+  ]
+}

@@ -1,0 +1,332 @@
+<title>wake explorer</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a working instrument first (the test grid), evidence and method underneath. */
+:root {
+  --bg: #f4f5f3; --panel: #ffffff; --ink: #15191d; --muted: #5d6670; --faint: #e3e6e2; --line: #d3d7d2;
+  --hit: #2f6fd6; --miss: #d2462f; --extra: #b9c8dd; --idle: #e6e8e4; --changed: #c98a1c;
+  --display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0f1215; --panel: #161a1f; --ink: #e7eaed; --muted: #959ea8; --faint: #1f252b; --line: #2b333b;
+  --hit: #5b9bff; --miss: #f0674f; --extra: #33465f; --idle: #1d2329; --changed: #e3a43a; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0f1215; --panel: #161a1f; --ink: #e7eaed; --muted: #959ea8; --faint: #1f252b; --line: #2b333b;
+  --hit: #5b9bff; --miss: #f0674f; --extra: #33465f; --idle: #1d2329; --changed: #e3a43a; color-scheme: dark }
+
+body { background: var(--bg); color: var(--ink); font: 15px/1.55 var(--body); }
+.wrap { max-width: 1120px; margin: 0 auto; padding-block: 28px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2 { font-family: var(--display); font-weight: 600; text-wrap: balance; margin: 0; letter-spacing: -0.01em; }
+h1 { font-size: clamp(30px, 5vw, 44px); }
+h2 { font-size: 22px; margin-bottom: 10px; }
+p { margin: 0; max-width: 68ch; }
+.lede { color: var(--muted); font-size: 17px; margin-top: 8px; }
+.kicker { font: 500 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+code, .mono { font-family: var(--mono); font-size: 13px; }
+header { display: grid; gap: 6px; margin-bottom: 24px; }
+
+.tool { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 20px; align-items: start; }
+@media (max-width: 860px) { .tool { grid-template-columns: minmax(0, 1fr); } }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 16px; min-width: 0; }
+
+label.small { font: 500 12px var(--body); color: var(--muted); display: block; margin-bottom: 6px; }
+input[type=search] { width: 100%; box-sizing: border-box; padding: 9px 10px; border-radius: 6px; border: 1px solid var(--line);
+  background: var(--bg); color: var(--ink); font: 14px var(--mono); }
+input[type=search]:focus-visible, button:focus-visible { outline: 2px solid var(--hit); outline-offset: 2px; }
+.filters { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+.chip { border: 1px solid var(--line); background: transparent; color: var(--muted); border-radius: 999px; padding: 4px 10px;
+  font: 500 12px var(--body); cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+ul.list { list-style: none; margin: 0; padding: 0; max-height: 460px; overflow-y: auto; border-top: 1px solid var(--faint); }
+ul.list li button { all: unset; box-sizing: border-box; width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px;
+  padding: 8px 4px; border-bottom: 1px solid var(--faint); cursor: pointer; }
+ul.list li button:hover { background: var(--faint); }
+ul.list li button[aria-current="true"] { background: var(--faint); box-shadow: inset 3px 0 0 var(--changed); }
+.fname { font: 13px var(--mono); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fmod { font-size: 11px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.badges { display: flex; gap: 4px; align-items: center; font: 11px var(--mono); color: var(--muted); }
+.dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.seg button { border: 0; background: transparent; color: var(--muted); padding: 6px 12px; font: 500 13px var(--body); cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.head { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; }
+.target { min-width: 0; }
+.target .q { font: 500 15px var(--mono); word-break: break-all; }
+.target .q b { color: var(--changed); font-weight: 600; }
+
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+@media (max-width: 560px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.stat { border-top: 2px solid var(--line); padding-top: 6px; }
+.stat .v { font: 600 22px var(--display); font-variant-numeric: tabular-nums; }
+.stat .l { font-size: 12px; color: var(--muted); }
+.stat.hit { border-color: var(--hit); } .stat.miss { border-color: var(--miss); } .stat.extra { border-color: var(--extra); }
+
+.gridbox { position: relative; }
+canvas { display: block; width: 100%; image-rendering: pixelated; cursor: crosshair; }
+.tip { position: absolute; pointer-events: none; background: var(--ink); color: var(--bg); font: 12px var(--mono); padding: 6px 8px;
+  border-radius: 4px; max-width: 360px; word-break: break-all; transform: translate(-50%, calc(-100% - 10px)); }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--muted); margin-top: 10px; }
+.legend span { display: inline-flex; gap: 6px; align-items: center; }
+.sw { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+.note { font-size: 13px; color: var(--muted); margin-top: 10px; }
+
+.why { margin-top: 16px; border-top: 1px solid var(--faint); padding-top: 12px; }
+.chain { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 4px; }
+.chain li { font: 12.5px var(--mono); padding-left: 18px; position: relative; word-break: break-all; }
+.chain li::before { content: ""; position: absolute; left: 5px; top: 0; bottom: -4px; border-left: 1px solid var(--line); }
+.chain li::after { content: ""; position: absolute; left: 2px; top: 7px; width: 7px; height: 7px; border-radius: 50%; background: var(--line); }
+.chain li:first-child::after { background: var(--hit); }
+.chain li:last-child::after { background: var(--changed); }
+.chain li:last-child::before { display: none; }
+
+section.block { margin-top: 44px; display: grid; gap: 14px; }
+.two { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } }
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+th, td { text-align: right; padding: 7px 8px; border-bottom: 1px solid var(--faint); white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+th { font: 500 12px var(--body); color: var(--muted); }
+tr.em td { font-weight: 600; }
+svg text { fill: var(--muted); font: 11px var(--body); }
+svg .axis { stroke: var(--line); }
+svg .grid { stroke: var(--faint); }
+.list-notes { display: grid; gap: 8px; padding-left: 18px; margin: 0; max-width: 72ch; }
+footer { margin-top: 48px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 14px; display: grid; gap: 4px; }
+@media (prefers-reduced-motion: no-preference) { canvas { transition: opacity .15s; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="kicker">wake &middot; change-impact analysis for Python</div>
+    <h1>Which tests can this change break?</h1>
+    <p class="lede">Pick a function in networkx. Every square below is one of its 10,117 tests. Blue squares ran that function and wake selected them. Red squares ran it but static analysis missed them. Pale squares were selected but never touched it.</p>
+  </header>
+
+  <div class="tool">
+    <aside class="panel" aria-label="Functions">
+      <label class="small" for="q">Search 2,200 networkx functions</label>
+      <input id="q" type="search" placeholder="shortest_path, Graph.add_edge…" autocomplete="off">
+      <div class="filters" role="group" aria-label="Filter">
+        <button class="chip" data-f="detail" aria-pressed="true">With test grid</button>
+        <button class="chip" data-f="miss" aria-pressed="false">wake missed tests</button>
+        <button class="chip" data-f="all" aria-pressed="false">All</button>
+      </div>
+      <ul class="list" id="list"></ul>
+      <p class="note" id="listnote"></p>
+    </aside>
+
+    <main class="panel" aria-live="polite">
+      <div class="head">
+        <div class="target"><div class="kicker">changed function</div><div class="q" id="target">loading…</div><div class="fmod" id="loc"></div></div>
+        <div class="seg" role="group" aria-label="Strategy">
+          <button data-s="wake" aria-pressed="true">wake</button>
+          <button data-s="precise" aria-pressed="false">precise only</button>
+          <button data-s="file" aria-pressed="false">file-level</button>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="v" id="sSel">–</div><div class="l">tests selected</div></div>
+        <div class="stat hit"><div class="v" id="sRan">–</div><div class="l">actually ran it</div></div>
+        <div class="stat miss"><div class="v" id="sMiss">–</div><div class="l">ran it, not selected</div></div>
+        <div class="stat extra"><div class="v" id="sTime">–</div><div class="l">of suite run time</div></div>
+      </div>
+      <div class="gridbox"><canvas id="grid" height="300" aria-label="Grid of all tests"></canvas><div class="tip" id="tip" hidden></div></div>
+      <div class="legend">
+        <span><i class="sw" style="background:var(--hit)"></i>ran it, selected</span>
+        <span><i class="sw" style="background:var(--miss)"></i>ran it, missed</span>
+        <span><i class="sw" style="background:var(--extra)"></i>selected, didn't run it</span>
+        <span><i class="sw" style="background:var(--idle)"></i>skipped</span>
+        <span>&middot; ordered by test file</span>
+      </div>
+      <p class="note" id="gridnote"></p>
+      <div class="why" id="whybox">
+        <div class="kicker">Why one of these tests was selected</div>
+        <ol class="chain" id="chain"></ol>
+      </div>
+    </main>
+  </div>
+
+  <section class="block">
+    <h2>Safety against cost, across strategies</h2>
+    <p>A strategy is <em>safe</em> for a function if it selects every test that actually executed it, as recorded by tracing the full suite. Higher and further left is better. The dynamic oracle sits at the top left; no static strategy gets there.</p>
+    <div class="two">
+      <div class="panel"><svg id="scatter" viewBox="0 0 520 330" role="img" aria-label="Safety versus tests selected"></svg></div>
+      <div class="panel tablewrap"><table id="table"><thead><tr><th>strategy</th><th>safe for</th><th>tests run</th><th>test time</th></tr></thead><tbody></tbody></table></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>What the numbers say</h2>
+    <ol class="list-notes">
+      <li>File-level selection, which works for Java (Legunsen et al., FSE 2016), selects 98.7% of tests here. <code>import networkx as nx</code> imports every subpackage, so every test depends on every file.</li>
+      <li>Resolving names precisely (imports, re-exports, decorators, descriptors, dispatch tables) selects 3.1% of tests but misses tests for a third of functions.</li>
+      <li>Fallback rules for what can't be resolved, like <code>len(G)</code> or <code>x.foo</code> on an unknown <code>x</code>, raise safety to 91.6% at 26.9% of tests.</li>
+      <li>Missed tests are real: injecting <code>raise RuntimeError</code> into 8 sampled functions made 60 of 60 missed tests fail.</li>
+    </ol>
+  </section>
+
+  <footer>
+    <div>networkx 3.7 &middot; Python 3.13 &middot; 10,117 test items &middot; 583 modules &middot; 8,051 definitions. Ground truth from per-test execution traces (PEP 669).</div>
+    <div>On three more libraries (jsonschema, referencing, joblib), file-level selection again ran 89&ndash;99% of tests, but wake&rsquo;s savings shrank: on joblib it needed 87% of tests to stay 95% safe. networkx is the favorable case. Built by Diyanshu Goli with AI pair-programming.</div>
+  </footer>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+let F, T, current = null, strategy = "wake", filter = "detail", bits = {};
+
+function decode(b64) { const s = atob(b64), a = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); return a; }
+const has = (a, k) => (a[k >> 3] >> (k & 7)) & 1;
+const short = (q) => q.replace(/^networkx\./, "");
+const leaf = (q) => { const p = short(q).split("."); return p.slice(-2).join("."); };
+const pct = (x) => (x > 0 && x < 0.001 ? (100 * x).toFixed(2) : (100 * x).toFixed(1)) + "%";
+
+Promise.all([fetch("data/functions.json").then(r => r.json()), fetch("data/tests.json").then(r => r.json())]).then(([f, t]) => {
+  F = f; T = t;
+  T.total = T.durations.reduce((a, b) => a + b, 0);
+  F.byName = new Map(F.functions.map(r => [r[0], r]));
+  renderList(); select("networkx.classes.filters.hide_edges");
+  renderScatter(); renderTable();
+}).catch(() => { $("target").textContent = "Could not load the data files."; });
+
+function renderList() {
+  const term = $("q").value.trim().toLowerCase();
+  let rows = F.functions;
+  if (filter === "detail") rows = rows.filter(r => F.details[r[0]]);
+  if (filter === "miss") rows = rows.filter(r => r[3] > 0);
+  if (term) rows = rows.filter(r => r[0].toLowerCase().includes(term));
+  rows = [...rows].sort((a, b) => b[1] - a[1]);
+  const shown = rows.slice(0, 80);
+  $("list").innerHTML = "";
+  for (const r of shown) {
+    const li = document.createElement("li"), b = document.createElement("button");
+    b.setAttribute("aria-current", r[0] === current ? "true" : "false");
+    b.innerHTML = `<span style="min-width:0"><div class="fname"></div><div class="fmod"></div></span>
+      <span class="badges"><i class="dot" style="background:var(--hit)"></i>${r[1]}${r[3] ? ` <i class="dot" style="background:var(--miss)"></i>${r[3]}` : ""}</span>`;
+    b.querySelector(".fname").textContent = leaf(r[0]);
+    b.querySelector(".fmod").textContent = short(r[0]).split(".").slice(0, -1).join(".");
+    b.title = r[0];
+    b.onclick = () => select(r[0]);
+    li.appendChild(b); $("list").appendChild(li);
+  }
+  $("listnote").textContent = rows.length > shown.length ? `Showing 80 of ${rows.length}. Narrow the search to see more.` :
+    `${rows.length} function${rows.length === 1 ? "" : "s"}.` + (filter === "detail" ? " The test grid is available for 128 sampled functions." : "");
+}
+
+function select(q) {
+  current = q; const r = F.byName.get(q), d = F.details[q];
+  const parts = short(q).split(".");
+  $("target").innerHTML = ""; const pre = document.createTextNode(parts.slice(0, -1).join(".") + "."), b = document.createElement("b");
+  b.textContent = parts[parts.length - 1]; $("target").append(pre, b);
+  $("loc").textContent = d ? `${d.file_path}:${d.line}` : "";
+  bits = d ? { ran: decode(d.ran), wake: decode(d.wake), precise: decode(d.precise), file: decode(d.file) } : {};
+  [...$("list").querySelectorAll("button")].forEach(b => b.setAttribute("aria-current", b.title === q ? "true" : "false"));
+  update();
+  const chain = $("chain"); chain.innerHTML = "";
+  if (d && d.why) for (const step of d.why) { const li = document.createElement("li"); li.textContent = step.startsWith("networkx/") ? step : short(step); chain.appendChild(li); }
+  $("whybox").hidden = !(d && d.why);
+}
+
+function counts() {
+  const r = F.byName.get(current), N = T.n_tests;
+  const idx = { wake: [2, 3], precise: [4, 5], file: [6, null] }[strategy];
+  const sel = r[idx[0]], miss = idx[1] === null ? null : r[idx[1]];
+  return { N, sel, ran: r[1], miss };
+}
+
+function update() {
+  if (!current) return;
+  const c = counts(), d = F.details[current];
+  $("sSel").textContent = `${c.sel.toLocaleString()} \u00b7 ${pct(c.sel / c.N)}`;
+  $("sRan").textContent = c.ran.toLocaleString();
+  let miss = c.miss, time = null;
+  if (d) {
+    const S = bits[strategy], D = bits.ran; let m = 0, t = 0;
+    for (let k = 0; k < c.N; k++) { const s = has(S, k); if (s) t += T.durations[k]; if (has(D, k) && !s) m++; }
+    miss = m; time = t / T.total;
+  }
+  $("sMiss").textContent = miss === null ? "–" : miss.toLocaleString();
+  $("sTime").textContent = time === null ? "–" : pct(time);
+  $("gridnote").textContent = d ? "" : "No test grid for this function (only counts were exported). Pick one from “With test grid” to see every test.";
+  draw();
+}
+
+function draw() {
+  const cv = $("grid"), ctx = cv.getContext("2d"), N = T.n_tests;
+  const w = cv.clientWidth, cell = w < 500 ? 4 : 5, gap = 1, step = cell + gap;
+  const cols = Math.max(1, Math.floor(w / step)), rows = Math.ceil(N / cols), h = rows * step;
+  const dpr = window.devicePixelRatio || 1;
+  cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); cv.style.height = h + "px";
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
+  const col = { hit: css("--hit"), miss: css("--miss"), extra: css("--extra"), idle: css("--idle") };
+  const d = F.details[current];
+  cv._layout = { cols, step };
+  for (let k = 0; k < N; k++) {
+    let c = col.idle;
+    if (d) { const s = has(bits[strategy], k), r = has(bits.ran, k); c = r ? (s ? col.hit : col.miss) : (s ? col.extra : col.idle); }
+    ctx.fillStyle = c; ctx.fillRect((k % cols) * step, Math.floor(k / cols) * step, cell, cell);
+  }
+}
+
+$("grid").addEventListener("mousemove", (e) => {
+  const cv = $("grid"), L = cv._layout; if (!L || !T) return;
+  const rect = cv.getBoundingClientRect(), x = e.clientX - rect.left, y = e.clientY - rect.top;
+  const k = Math.floor(y / L.step) * L.cols + Math.floor(x / L.step);
+  if (k < 0 || k >= T.n_tests || x >= L.cols * L.step) { $("tip").hidden = true; return; }
+  const [fi, name] = T.items[k];
+  $("tip").textContent = `${T.files[fi].replace(/^networkx\//, "")}::${name}  (${(T.durations[k] * 1000).toFixed(1)} ms)`;
+  $("tip").style.left = x + "px"; $("tip").style.top = y + "px"; $("tip").hidden = false;
+});
+$("grid").addEventListener("mouseleave", () => { $("tip").hidden = true; });
+$("q").addEventListener("input", renderList);
+document.querySelectorAll(".chip").forEach(b => b.onclick = () => {
+  filter = b.dataset.f; document.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false")); renderList();
+});
+document.querySelectorAll(".seg button").forEach(b => b.onclick = () => {
+  strategy = b.dataset.s; document.querySelectorAll(".seg button").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false")); update();
+});
+let rz; window.addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(draw, 120); });
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", draw);
+new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+
+const LABEL = { "file-level (import graph)": "file-level", "function-level, precise": "precise", "+ implicit dunders": "+implicit",
+  "+ instance dunders": "+instance", "+ attribute-by-name": "+attr-by-name", "+ implicit + instance": "+impl+inst", "function-level, all fallbacks": "wake (all)" };
+
+function renderScatter() {
+  const svg = $("scatter"), W = 520, H = 330, m = { l: 48, r: 20, t: 16, b: 40 };
+  const x = (v) => m.l + (Math.log10(Math.max(v, 1)) / 2) * (W - m.l - m.r);   // log scale, 1%..100%
+  const y = (v) => H - m.b - ((v - 50) / 50) * (H - m.t - m.b);                 // 50%..100%
+  let s = "";
+  for (const t of [1, 3, 10, 30, 100]) s += `<line class="grid" x1="${x(t)}" x2="${x(t)}" y1="${m.t}" y2="${H - m.b}"/><text x="${x(t)}" y="${H - m.b + 16}" text-anchor="middle">${t}%</text>`;
+  for (const t of [50, 60, 70, 80, 90, 100]) s += `<line class="grid" x1="${m.l}" x2="${W - m.r}" y1="${y(t)}" y2="${y(t)}"/><text x="${m.l - 8}" y="${y(t) + 4}" text-anchor="end">${t}%</text>`;
+  s += `<text x="${(W + m.l) / 2}" y="${H - 6}" text-anchor="middle">tests selected (log scale)</text>`;
+  s += `<text x="12" y="${(H) / 2}" text-anchor="middle" transform="rotate(-90 12 ${H / 2})">safe for % of functions</text>`;
+  const pts = F.strategies.map(r => ({ n: LABEL[r.strategy] || r.strategy, x: 100 * r.mean_selected, y: 100 * r.safe_functions }));
+  pts.push({ n: "oracle", x: 100 * F.summary.ideal_mean_selected, y: 100, oracle: true });
+  const place = { "+attr-by-name": [8, -10, "start"], "+impl+inst": [-9, -4, "end"], "+implicit": [8, 15, "start"],
+    "+instance": [-9, -6, "end"], "precise": [8, 15, "start"] };
+  for (const p of pts) {
+    const cx = x(p.x), cy = y(p.y), main = p.n === "wake (all)";
+    const fill = p.oracle ? "var(--ink)" : main ? "var(--hit)" : p.n === "file-level" ? "var(--muted)" : "var(--extra)";
+    s += `<circle cx="${cx}" cy="${cy}" r="${main ? 6 : 4.5}" fill="${fill}" stroke="var(--panel)" stroke-width="1.5"/>`;
+    let [dx, dy, anchor] = place[p.n] || (p.x > 60 ? [-8, 15, "end"] : [8, 15, "start"]);
+    s += `<text x="${cx + dx}" y="${cy + dy}" text-anchor="${anchor}" style="fill:var(--ink)">${p.n}</text>`;
+  }
+  svg.innerHTML = s;
+}
+
+function renderTable() {
+  const tb = $("table").querySelector("tbody");
+  const rows = [["run everything", 1, 1, 1], ...F.strategies.map(r => [LABEL[r.strategy] || r.strategy, r.safe_functions, r.mean_selected, r.mean_test_time]),
+    ["oracle (dynamic)", 1, F.summary.ideal_mean_selected, F.summary.ideal_mean_test_time]];
+  tb.innerHTML = rows.map(r => `<tr class="${r[0] === "wake (all)" ? "em" : ""}"><td>${r[0]}</td><td>${pct(r[1])}</td><td>${pct(r[2])}</td><td>${pct(r[3])}</td></tr>`).join("");
+}
+</script>

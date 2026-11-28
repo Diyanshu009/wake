@@ -1,0 +1,475 @@
+{
+  "package": "referencing",
+  "modules": 13,
+  "defs": 249,
+  "test_items": 207,
+  "functions_evaluated": 65,
+  "parse_seconds": 0.023772571999984393,
+  "unmatched_trace_entries": 118,
+  "ideal_mean_selected": 0.06852471200297287,
+  "ideal_mean_test_time": 0.07022293229105926,
+  "strategies": [
+    {
+      "strategy": "file-level (import graph)",
+      "safe_functions": 1.0,
+      "mean_recall": 1.0,
+      "mean_selected": 0.9226309921962096,
+      "median_selected": 1.0,
+      "mean_test_time": 0.9221460575902718,
+      "build_seconds": 0.001352383000039481,
+      "worst_misses": []
+    },
+    {
+      "strategy": "function-level, precise",
+      "safe_functions": 0.24615384615384617,
+      "mean_recall": 0.3039467476967477,
+      "mean_selected": 0.09253065774804906,
+      "median_selected": 0.0,
+      "mean_test_time": 0.09212307343033993,
+      "build_seconds": 0.03872206599999117,
+      "worst_misses": [
+        [
+          "referencing._core.Specification.create_resource",
+          86,
+          86
+        ],
+        [
+          "referencing._core.Registry.with_resources",
+          48,
+          48
+        ],
+        [
+          "referencing._core.Registry.__getitem__",
+          44,
+          44
+        ],
+        [
+          "referencing._core.Registry.crawl",
+          38,
+          38
+        ],
+        [
+          "referencing._core.Registry.get_or_retrieve",
+          37,
+          37
+        ],
+        [
+          "referencing._core.Registry.with_resource",
+          36,
+          36
+        ],
+        [
+          "referencing._core.Specification.anchors_in",
+          36,
+          36
+        ],
+        [
+          "referencing._core.Resource.id",
+          34,
+          34
+        ],
+        [
+          "referencing.exceptions.Unresolvable.__eq__",
+          31,
+          31
+        ],
+        [
+          "referencing._core.Resolver.lookup",
+          28,
+          28
+        ],
+        [
+          "referencing._core.Registry.resolver",
+          26,
+          26
+        ],
+        [
+          "referencing._core.Resolver._evolve",
+          26,
+          26
+        ],
+        [
+          "referencing._core.Resource.subresources",
+          24,
+          24
+        ],
+        [
+          "referencing._core.Resource.anchors",
+          23,
+          23
+        ],
+        [
+          "referencing._core.Resource.from_contents",
+          15,
+          32
+        ]
+      ],
+      "unmapped_items": 0,
+      "edges": 698
+    },
+    {
+      "strategy": "+ implicit dunders",
+      "safe_functions": 0.36923076923076925,
+      "mean_recall": 0.4440349748817491,
+      "mean_selected": 0.19895949461166854,
+      "median_selected": 0.05314009661835749,
+      "mean_test_time": 0.19789864674209592,
+      "build_seconds": 0.04442411899998433,
+      "worst_misses": [
+        [
+          "referencing._core.Specification.create_resource",
+          86,
+          86
+        ],
+        [
+          "referencing._core.Registry.with_resources",
+          48,
+          48
+        ],
+        [
+          "referencing._core.Registry.crawl",
+          38,
+          38
+        ],
+        [
+          "referencing._core.Registry.get_or_retrieve",
+          37,
+          37
+        ],
+        [
+          "referencing._core.Registry.with_resource",
+          36,
+          36
+        ],
+        [
+          "referencing._core.Specification.anchors_in",
+          36,
+          36
+        ],
+        [
+          "referencing._core.Resource.id",
+          34,
+          34
+        ],
+        [
+          "referencing._core.Resolver.lookup",
+          28,
+          28
+        ],
+        [
+          "referencing._core.Registry.resolver",
+          26,
+          26
+        ],
+        [
+          "referencing._core.Resolver._evolve",
+          26,
+          26
+        ],
+        [
+          "referencing.exceptions.Unresolvable.__eq__",
+          26,
+          31
+        ],
+        [
+          "referencing._core.Resource.subresources",
+          24,
+          24
+        ],
+        [
+          "referencing._core.Resource.anchors",
+          23,
+          23
+        ],
+        [
+          "referencing._core.Resource.from_contents",
+          15,
+          32
+        ],
+        [
+          "referencing._core._SpecificationDetector.__get__",
+          15,
+          40
+        ]
+      ],
+      "unmapped_items": 0,
+      "edges": 2243
+    },
+    {
+      "strategy": "+ instance dunders",
+      "safe_functions": 0.6307692307692307,
+      "mean_recall": 0.6389423076923076,
+      "mean_selected": 0.4859903381642512,
+      "median_selected": 0.21256038647342995,
+      "mean_test_time": 0.4867319232072212,
+      "build_seconds": 0.03752139199997373,
+      "worst_misses": [
+        [
+          "referencing._core.Specification.create_resource",
+          86,
+          86
+        ],
+        [
+          "referencing._core.Registry.with_resources",
+          48,
+          48
+        ],
+        [
+          "referencing._core.Registry.crawl",
+          38,
+          38
+        ],
+        [
+          "referencing._core.Registry.get_or_retrieve",
+          37,
+          37
+        ],
+        [
+          "referencing._core.Registry.with_resource",
+          36,
+          36
+        ],
+        [
+          "referencing._core.Specification.anchors_in",
+          36,
+          36
+        ],
+        [
+          "referencing._core.Resource.id",
+          34,
+          34
+        ],
+        [
+          "referencing._core.Resolver.lookup",
+          28,
+          28
+        ],
+        [
+          "referencing._core.Registry.resolver",
+          26,
+          26
+        ],
+        [
+          "referencing._core.Resolver._evolve",
+          26,
+          26
+        ],
+        [
+          "referencing._core.Resource.subresources",
+          24,
+          24
+        ],
+        [
+          "referencing._core.Resource.anchors",
+          23,
+          23
+        ],
+        [
+          "referencing._core.Resource.from_contents",
+          15,
+          32
+        ],
+        [
+          "referencing._core.Registry.anchor",
+          11,
+          11
+        ],
+        [
+          "referencing._core.Resource.pointer",
+          10,
+          10
+        ]
+      ],
+      "unmapped_items": 0,
+      "edges": 1322
+    },
+    {
+      "strategy": "+ attribute-by-name",
+      "safe_functions": 0.676923076923077,
+      "mean_recall": 0.6918552036199095,
+      "mean_selected": 0.24303232998885174,
+      "median_selected": 0.13526570048309178,
+      "mean_test_time": 0.24425228249696693,
+      "build_seconds": 0.04194701000000123,
+      "worst_misses": [
+        [
+          "referencing._core.Registry.__getitem__",
+          44,
+          44
+        ],
+        [
+          "referencing.exceptions.Unresolvable.__eq__",
+          31,
+          31
+        ],
+        [
+          "referencing._core.Registry.__rmatmul__",
+          12,
+          12
+        ],
+        [
+          "referencing.exceptions.NoSuchResource.__eq__",
+          12,
+          12
+        ],
+        [
+          "referencing.exceptions.NoInternalID.__eq__",
+          9,
+          9
+        ],
+        [
+          "referencing.exceptions.CannotDetermineSpecification.__eq__",
+          8,
+          8
+        ],
+        [
+          "referencing.exceptions.Unretrievable.__eq__",
+          8,
+          8
+        ],
+        [
+          "referencing._core.Registry.__len__",
+          7,
+          7
+        ],
+        [
+          "referencing._attrs.UnsupportedSubclassing.__str__",
+          5,
+          5
+        ],
+        [
+          "referencing._core.Registry.__repr__",
+          4,
+          4
+        ],
+        [
+          "referencing.exceptions.Unresolvable.__hash__",
+          4,
+          4
+        ],
+        [
+          "referencing.exceptions.PointerToNowhere.__str__",
+          2,
+          2
+        ],
+        [
+          "referencing._core.Registry.__iter__",
+          1,
+          1
+        ],
+        [
+          "referencing._core.Resource.id",
+          1,
+          34
+        ],
+        [
+          "referencing._core.Specification.__repr__",
+          1,
+          1
+        ]
+      ],
+      "unmapped_items": 0,
+      "edges": 1021
+    },
+    {
+      "strategy": "+ implicit + instance",
+      "safe_functions": 0.6307692307692307,
+      "mean_recall": 0.6389423076923076,
+      "mean_selected": 0.5716833890746934,
+      "median_selected": 1.0,
+      "mean_test_time": 0.5717456061256071,
+      "build_seconds": 0.04445202900001277,
+      "worst_misses": [
+        [
+          "referencing._core.Specification.create_resource",
+          86,
+          86
+        ],
+        [
+          "referencing._core.Registry.with_resources",
+          48,
+          48
+        ],
+        [
+          "referencing._core.Registry.crawl",
+          38,
+          38
+        ],
+        [
+          "referencing._core.Registry.get_or_retrieve",
+          37,
+          37
+        ],
+        [
+          "referencing._core.Registry.with_resource",
+          36,
+          36
+        ],
+        [
+          "referencing._core.Specification.anchors_in",
+          36,
+          36
+        ],
+        [
+          "referencing._core.Resource.id",
+          34,
+          34
+        ],
+        [
+          "referencing._core.Resolver.lookup",
+          28,
+          28
+        ],
+        [
+          "referencing._core.Registry.resolver",
+          26,
+          26
+        ],
+        [
+          "referencing._core.Resolver._evolve",
+          26,
+          26
+        ],
+        [
+          "referencing._core.Resource.subresources",
+          24,
+          24
+        ],
+        [
+          "referencing._core.Resource.anchors",
+          23,
+          23
+        ],
+        [
+          "referencing._core.Resource.from_contents",
+          15,
+          32
+        ],
+        [
+          "referencing._core.Registry.anchor",
+          11,
+          11
+        ],
+        [
+          "referencing._core.Resource.pointer",
+          10,
+          10
+        ]
+      ],
+      "unmapped_items": 0,
+      "edges": 2694
+    },
+    {
+      "strategy": "function-level, all fallbacks",
+      "safe_functions": 1.0,
+      "mean_recall": 1.0,
+      "mean_selected": 0.7517651430694909,
+      "median_selected": 1.0,
+      "mean_test_time": 0.7527057193371569,
+      "build_seconds": 0.046308384000042224,
+      "worst_misses": [],
+      "unmapped_items": 0,
+      "edges": 3017
+    }
+  ]
+}

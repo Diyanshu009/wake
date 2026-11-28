@@ -82,6 +82,8 @@ class Selector:
                 continue
             succ[n_defs + k] = [self.idx[t] for t in entry if t in self.idx]
         self.n_edges = sum(len(s) for s in succ[:n_defs])
+        self.succ = succ
+        self.names = names
 
         comp, ncomp = _sccs(n, succ)
         preds: list[set[int]] = [set() for _ in range(ncomp)]
