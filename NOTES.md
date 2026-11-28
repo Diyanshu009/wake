@@ -26,8 +26,16 @@ Read in this order: README → `wake/analyze.py` (`resolve_name`, `edges`, `_cha
 
 ## Exercises (do one, then you can say what you added)
 1. Type inference for local variables assigned from constructors; re-run the ablation.
-2. Run the whole evaluation on a second library (e.g. `jsonschema`, also installed) and compare.
+2. Raise joblib's 87% selection rate: find which fallback rule causes most of it (`diagnose.py`) and narrow it without losing safety.
 3. Let `select` handle module-level changes more precisely than "run everything".
+
+## What an experienced engineer will challenge (and honest answers)
+- **"91.6% safe isn't safe."** Correct: it's not a sound tool. Its realistic role is fast feedback on every commit, with the full suite still run nightly or before merge. Say that before they do.
+- **"Your ground truth is incomplete."** It is: it counts tests that *executed* a function. A change can break a test that never calls it (a changed default, class attribute, global). And class-scoped fixtures are credited to the first test only. Both make the measured safety optimistic.
+- **"One codebase is cherry-picking."** The networkx numbers didn't generalize: joblib needed 87% of tests for 87–100% safety, and jsonschema/referencing ran with partial suites. Lead with that.
+- **"Module-level changes run everything."** True; any edit outside a function falls back to all tests. On real diffs that may be common (imports, constants).
+- **"Dynamic tools already exist."** pytest-testmon and Ekstazi-style tools are better when a fresh coverage map exists. wake's case is when it doesn't, and the measured comparison between the two.
+- **Bug found in review (Nov 2026).** After packaging, pytest anchored node ids at the repo's `pyproject.toml`, so the CLI matched no tests and selected 0. The fix pins `--rootdir` and always selects tests the analysis doesn't know. Good story for "tell me about a bug": a silent failure that a unit test of the core couldn't see, caught by an end-to-end test.
 
 ## Honest framing
 "I built it with an AI pair programmer. I can walk through the resolver, the evaluation design, and each fix the diagnostic tool led to."
