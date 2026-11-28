@@ -23,6 +23,20 @@ In Java, static test selection works at the class level: Legunsen et al. (FSE 20
 
 ## How it works
 
+```mermaid
+flowchart LR
+    src["package source<br/>(.py files)"] --> ast["parse with ast"]
+    ast --> res["name resolution<br/>imports, re-exports,<br/>decorators, descriptors"]
+    tests["pytest items<br/>+ fixtures, conftest"] --> graph
+    res --> graph["function-level<br/>dependency graph"]
+    fb["fallback rules<br/>implicit · instance · attr-by-name"] -.-> graph
+    graph --> scc["SCC condensation"]
+    scc --> bits["per-node bitset of<br/>tests that reach it"]
+    diff["git diff → changed<br/>functions"] --> sel{{"lookup"}}
+    bits --> sel
+    sel --> run["tests to run"]
+```
+
 `wake/analyze.py` parses every module with `ast` and resolves names through:
 imports, relative imports and aliases · `from x import *` honoring `__all__` · package re-exports · function-local imports · class hierarchies, `self.`/`cls.`/`super()` · decorators (a decorator class's `__call__`/`__get__`) · class-body method aliases (`__call__ = a if cond else b`) · descriptors assigned in class bodies · module-level variables whose values hold functions · duplicate definitions in different branches (both kept).
 
