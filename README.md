@@ -1,5 +1,7 @@
 # wake
 
+[![ci](https://github.com/Diyanshu009/wake/actions/workflows/ci.yml/badge.svg)](https://github.com/Diyanshu009/wake/actions/workflows/ci.yml)
+
 **Which tests can a change break?** wake statically analyzes a Python package, builds a function-level dependency graph from source, and selects only the tests that can reach the code you changed.
 
 ```sh
