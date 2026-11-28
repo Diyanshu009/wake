@@ -3,10 +3,12 @@
 **Which tests can a change break?** wake statically analyzes a Python package, builds a function-level dependency graph from source, and selects only the tests that can reach the code you changed.
 
 ```sh
-pip install wake-tia     # once published; until then: pip install -e .
+pip install git+https://github.com/Diyanshu009/wake   # or, from a clone: pip install -e .
 python -m pytest $(wake select mypkg --base main)   # run from mypkg's parent directory
 wake impact mypkg mypkg.core.parse     # tests that can reach one function
 ```
+
+Requires Python 3.12 or newer and git; pytest is needed only to run the tests or record traces. Not on PyPI. Note: Ackee's Solidity framework (`eth-wake`) also installs a `wake` package and command, so don't install both in one environment.
 
 The analysis is static: no instrumented test run is needed to decide what to run. It is evaluated against dynamic ground truth on a real codebase (networkx: 583 modules, 8,108 definitions, 10,117 tests).
 
@@ -98,5 +100,8 @@ wake/cli.py            `select` (from a git diff) and `impact`
 experiments/           evaluate.py, diagnose.py, confirm_misses.py
 tests/                 unit tests and a fixture package with each tricky case
 ```
+
+## Data and licenses
+wake is MIT-licensed. `results/` and `demo/data/` contain only function and test names from networkx, jsonschema, referencing and joblib (all BSD- or MIT-licensed) with counts derived from them; no source code from those projects is included. The raw traces and the copied corpus aren't committed (they're large and reproducible with the commands above).
 
 Built with AI pair-programming (Claude). See `NOTES.md` for a walkthrough.
