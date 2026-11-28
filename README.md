@@ -4,11 +4,11 @@
 
 ```sh
 pip install wake-tia     # once published; until then: pip install -e .
-python -m pytest $(wake select mypkg --base main)
+python -m pytest $(wake select mypkg --base main)   # run from mypkg's parent directory
 wake impact mypkg mypkg.core.parse     # tests that can reach one function
 ```
 
-The analysis is static: no instrumented test run is needed to decide what to run. It is evaluated against dynamic ground truth on a real codebase (networkx: 583 modules, 8,051 definitions, 10,117 tests).
+The analysis is static: no instrumented test run is needed to decide what to run. It is evaluated against dynamic ground truth on a real codebase (networkx: 583 modules, 8,108 definitions, 10,117 tests).
 
 ## Why this is hard in Python
 
@@ -83,9 +83,9 @@ Same pipeline on three more packages installed in the environment. jsonschema an
 ## Reproduce
 ```sh
 cp -r $(python -c "import networkx, os; print(os.path.dirname(networkx.__file__))") corpus/
-cd corpus && PYTHONPATH=.:.. python -m pytest -p wake.trace_plugin --wake-out=../trace_networkx.json --wake-root=networkx networkx
+cd corpus && PYTHONPATH=.:.. python -m pytest --rootdir=. -p wake.trace_plugin --wake-out=../trace_networkx.json --wake-root=networkx networkx
 cd .. && python experiments/evaluate.py corpus/networkx trace_networkx.json results/networkx
-python -m pytest tests/        # 13 unit tests on a fixture package covering each resolution rule
+python -m pytest tests/        # 21 tests: resolution rules on a fixture package, plus the CLI end to end
 ```
 Measured with networkx 3.7 on Python 3.13, 2 vCPU.
 

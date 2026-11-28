@@ -24,7 +24,9 @@ def trace(tmp_path_factory):
     out = tmp_path_factory.mktemp("t") / "trace.json"
     env = dict(os.environ, PYTHONPATH=os.pathsep.join([FIXTURE, ROOT]))
     subprocess.run(
-        [sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", "-p", "wake.trace_plugin",
+        # --rootdir pins node ids to the fixture dir; without it pytest walks up to the repo's
+        # pyproject.toml and prefixes every node id with tests/fixture/.
+        [sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", "-p", "wake.trace_plugin", f"--rootdir={FIXTURE}",
          f"--wake-out={out}", f"--wake-root={PKG}", "demo"],
         cwd=FIXTURE, env=env, check=True, capture_output=True,
     )
@@ -128,3 +130,11 @@ def test_diff_parsing_and_mapping(project):
     finally:
         os.chdir(old)
     assert defs == {"demo.core.kou"} and modules == {"demo.core"}
+
+
+def test_cli_impact_matches_selector():
+    # End to end: pytest collection + node-id matching. Regression test for node ids being
+    # anchored at the repo's pyproject.toml instead of the package's parent directory.
+    r = subprocess.run([sys.executable, "-m", "wake", "impact", "demo", "demo.core.kou"],
+                       cwd=FIXTURE, env=dict(os.environ, PYTHONPATH=ROOT), capture_output=True, text=True, check=True)
+    assert r.stdout.split() == ["demo/tests/test_demo.py::test_steiner[kou]", "demo/tests/test_demo.py::test_steiner[mehlhorn]"]

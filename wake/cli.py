@@ -56,8 +56,13 @@ def changed_defs(project: Project, changes: dict[str, set[int]]) -> tuple[set[st
 
 
 def collect_items(pkg_dir: str) -> list[str]:
-    r = subprocess.run([sys.executable, "-m", "pytest", "--collect-only", "-q", "-p", "no:cacheprovider", pkg_dir],
-                       capture_output=True, text=True, cwd=os.path.dirname(os.path.abspath(pkg_dir)))
+    """Collect pytest node ids relative to the package's parent directory, which is how the
+    static analysis names test files. --rootdir pins that; otherwise pytest may anchor ids at a
+    pyproject.toml higher up (e.g. src/ layouts) and no id would match."""
+    parent = os.path.dirname(os.path.abspath(pkg_dir))
+    r = subprocess.run([sys.executable, "-m", "pytest", "--collect-only", "-q", "-p", "no:cacheprovider",
+                        f"--rootdir={parent}", os.path.basename(os.path.abspath(pkg_dir))],
+                       capture_output=True, text=True, cwd=parent)
     return sorted(line for line in r.stdout.splitlines() if "::" in line)
 
 
@@ -91,6 +96,12 @@ def main(argv=None):
     bits = 0
     for q in targets:
         bits |= sel.items_reaching(q)
+    # Safety net: a test the analysis has no entry point for can't be ruled out, so it is selected.
+    unknown = [k for k, it in enumerate(items) if project.test_entry(it) is None]
+    for k in unknown:
+        bits |= 1 << k
+    if unknown:
+        print(f"# {len(unknown)} collected tests are not in the analysis; selecting them anyway", file=sys.stderr)
     chosen = [items[k] for k in range(len(items)) if (bits >> k) & 1]
     print(f"# {len(targets)} changed definitions -> {len(chosen)} of {len(items)} tests", file=sys.stderr)
     print("\n".join(chosen))
