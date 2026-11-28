@@ -1,0 +1,567 @@
+{
+  "package": "networkx",
+  "modules": 583,
+  "defs": 8108,
+  "test_items": 10117,
+  "functions_evaluated": 2200,
+  "parse_seconds": 2.266834455999742,
+  "unmatched_trace_entries": 12,
+  "ideal_mean_selected": 0.018716471825100865,
+  "ideal_mean_test_time": 0.024551148624278932,
+  "strategies": [
+    {
+      "strategy": "file-level (import graph)",
+      "safe_functions": 0.9986363636363637,
+      "mean_recall": 0.9986363636363637,
+      "mean_selected": 0.9872951917115207,
+      "median_selected": 1.0,
+      "mean_test_time": 0.9872746942481833,
+      "build_seconds": 2.6738529610001933,
+      "worst_misses": [
+        [
+          "networkx.readwrite.p2g.parse_p2g",
+          2,
+          2
+        ],
+        [
+          "networkx.readwrite.p2g.read_p2g",
+          2,
+          2
+        ],
+        [
+          "networkx.readwrite.p2g.write_p2g",
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "strategy": "function-level, precise",
+      "safe_functions": 0.6495454545454545,
+      "mean_recall": 0.7013829860526913,
+      "mean_selected": 0.031479148507911975,
+      "median_selected": 0.0007907482455273302,
+      "mean_test_time": 0.03581630579820818,
+      "build_seconds": 3.0364964759996838,
+      "worst_misses": [
+        [
+          "networkx.classes.coreviews.AtlasView.__init__",
+          6702,
+          6726
+        ],
+        [
+          "networkx.utils.misc._clear_cache",
+          6476,
+          8761
+        ],
+        [
+          "networkx.classes.graph.Graph.__iter__",
+          6199,
+          6199
+        ],
+        [
+          "networkx.classes.coreviews.AdjacencyView.__getitem__",
+          5692,
+          5692
+        ],
+        [
+          "networkx.classes.graph.Graph.add_nodes_from",
+          5683,
+          5683
+        ],
+        [
+          "networkx.classes.graph.Graph.__len__",
+          5306,
+          5306
+        ],
+        [
+          "networkx.classes.graph.Graph.__getitem__",
+          5304,
+          5304
+        ],
+        [
+          "networkx.classes.graph.Graph.nodes",
+          5194,
+          5194
+        ],
+        [
+          "networkx.classes.reportviews.NodeView.__init__",
+          5194,
+          5195
+        ],
+        [
+          "networkx.classes.coreviews.AtlasView.__getitem__",
+          4943,
+          4943
+        ],
+        [
+          "networkx.classes.graph.Graph.is_directed",
+          4632,
+          4632
+        ],
+        [
+          "networkx.classes.reportviews.NodeView.__iter__",
+          4564,
+          4564
+        ],
+        [
+          "networkx.classes.reportviews.OutEdgeView.__call__",
+          4137,
+          4137
+        ],
+        [
+          "networkx.classes.reportviews.NodeView.__getitem__",
+          4069,
+          4069
+        ],
+        [
+          "networkx.classes.graph.Graph.add_edges_from",
+          4047,
+          4090
+        ]
+      ],
+      "unmapped_items": 0,
+      "edges": 28633
+    },
+    {
+      "strategy": "+ implicit dunders",
+      "safe_functions": 0.7572727272727273,
+      "mean_recall": 0.794630324791902,
+      "mean_selected": 0.14529185798880373,
+      "median_selected": 0.0014826529603637441,
+      "mean_test_time": 0.1472767136399712,
+      "build_seconds": 3.2836712149996856,
+      "worst_misses": [
+        [
+          "networkx.classes.graph.Graph.add_nodes_from",
+          5683,
+          5683
+        ],
+        [
+          "networkx.classes.graph.Graph.nodes",
+          5194,
+          5194
+        ],
+        [
+          "networkx.classes.reportviews.NodeView.__init__",
+          5194,
+          5195
+        ],
+        [
+          "networkx.classes.graph.Graph.is_directed",
+          4632,
+          4632
+        ],
+        [
+          "networkx.classes.graph.Graph.add_edges_from",
+          4047,
+          4090
+        ],
+        [
+          "networkx.classes.graph.Graph.is_multigraph",
+          3931,
+          3931
+        ],
+        [
+          "networkx.classes.digraph.DiGraph.add_nodes_from",
+          3535,
+          3535
+        ],
+        [
+          "networkx.classes.graph.Graph.edges",
+          3348,
+          3348
+        ],
+        [
+          "networkx.classes.multigraph.MultiGraph.add_edges_from",
+          2768,
+          2768
+        ],
+        [
+          "networkx.classes.multigraph.MultiGraph.new_edge_key",
+          2724,
+          2724
+        ],
+        [
+          "networkx.classes.multidigraph.MultiDiGraph.add_edge",
+          2288,
+          2288
+        ],
+        [
+          "networkx.classes.graph.Graph.add_edge",
+          2271,
+          2271
+        ],
+        [
+          "networkx.classes.multidigraph.MultiDiGraph.adj",
+          2247,
+          2247
+        ],
+        [
+          "networkx.classes.digraph.DiGraph.clear",
+          2139,
+          2139
+        ],
+        [
+          "networkx.classes.multidigraph.MultiDiGraph.is_multigraph",
+          2090,
+          2090
+        ]
+      ],
+      "unmapped_items": 0,
+      "edges": 453170
+    },
+    {
+      "strategy": "+ instance dunders",
+      "safe_functions": 0.7136363636363636,
+      "mean_recall": 0.7766355939675464,
+      "mean_selected": 0.06981844240567182,
+      "median_selected": 0.0013838094296728279,
+      "mean_test_time": 0.075181979334942,
+      "build_seconds": 2.5262080770003195,
+      "worst_misses": [
+        [
+          "networkx.classes.graph.Graph.add_nodes_from",
+          5683,
+          5683
+        ],
+        [
+          "networkx.classes.graph.Graph.nodes",
+          5194,
+          5194
+        ],
+        [
+          "networkx.classes.reportviews.NodeView.__init__",
+          5194,
+          5195
+        ],
+        [
+          "networkx.classes.graph.Graph.is_directed",
+          4632,
+          4632
+        ],
+        [
+          "networkx.classes.reportviews.NodeView.__iter__",
+          4564,
+          4564
+        ],
+        [
+          "networkx.classes.reportviews.NodeView.__getitem__",
+          4068,
+          4069
+        ],
+        [
+          "networkx.classes.graph.Graph.add_edges_from",
+          4047,
+          4090
+        ],
+        [
+          "networkx.classes.graph.Graph.is_multigraph",
+          3931,
+          3931
+        ],
+        [
+          "networkx.classes.digraph.DiGraph.add_nodes_from",
+          3535,
+          3535
+        ],
+        [
+          "networkx.classes.graph.Graph.edges",
+          3348,
+          3348
+        ],
+        [
+          "networkx.classes.coreviews.MultiAdjacencyView.__getitem__",
+          2920,
+          2924
+        ],
+        [
+          "networkx.classes.multigraph.MultiGraph.add_edges_from",
+          2768,
+          2768
+        ],
+        [
+          "networkx.classes.multigraph.MultiGraph.new_edge_key",
+          2724,
+          2724
+        ],
+        [
+          "networkx.classes.reportviews.NodeView.__call__",
+          2688,
+          2688
+        ],
+        [
+          "networkx.classes.multidigraph.MultiDiGraph.add_edge",
+          2288,
+          2288
+        ]
+      ],
+      "unmapped_items": 0,
+      "edges": 37823
+    },
+    {
+      "strategy": "+ attribute-by-name",
+      "safe_functions": 0.8072727272727273,
+      "mean_recall": 0.8641201393944283,
+      "mean_selected": 0.17766329400558917,
+      "median_selected": 0.002174557675200158,
+      "mean_test_time": 0.18315220251185138,
+      "build_seconds": 4.751888438000151,
+      "worst_misses": [
+        [
+          "networkx.classes.graph.Graph.__iter__",
+          6181,
+          6199
+        ],
+        [
+          "networkx.classes.graph.Graph.__len__",
+          5306,
+          5306
+        ],
+        [
+          "networkx.classes.reportviews.NodeView.__iter__",
+          4547,
+          4564
+        ],
+        [
+          "networkx.classes.reportviews.OutEdgeView.__call__",
+          4137,
+          4137
+        ],
+        [
+          "networkx.classes.coreviews.AtlasView.__iter__",
+          3824,
+          3843
+        ],
+        [
+          "networkx.classes.coreviews.AdjacencyView.__getitem__",
+          3477,
+          5692
+        ],
+        [
+          "networkx.classes.graph.Graph.__getitem__",
+          3085,
+          5304
+        ],
+        [
+          "networkx.classes.coreviews.AtlasView.__getitem__",
+          2809,
+          4943
+        ],
+        [
+          "networkx.classes.reportviews.NodeView.__call__",
+          2688,
+          2688
+        ],
+        [
+          "networkx.classes.reportviews.DiDegreeView.__call__",
+          2494,
+          2494
+        ],
+        [
+          "networkx.classes.graph.Graph.__contains__",
+          2335,
+          2357
+        ],
+        [
+          "networkx.classes.reportviews.EdgeView.__iter__",
+          2280,
+          2287
+        ],
+        [
+          "networkx.classes.reportviews.OutMultiEdgeView.__call__",
+          2272,
+          2272
+        ],
+        [
+          "networkx.classes.reportviews.NodeView.__getitem__",
+          2148,
+          4069
+        ],
+        [
+          "networkx.classes.reportviews.EdgeDataView.__iter__",
+          2061,
+          2066
+        ]
+      ],
+      "unmapped_items": 0,
+      "edges": 60122
+    },
+    {
+      "strategy": "+ implicit + instance",
+      "safe_functions": 0.7677272727272727,
+      "mean_recall": 0.8061454763070535,
+      "mean_selected": 0.1544718610439674,
+      "median_selected": 0.0015814964910546604,
+      "mean_test_time": 0.15645893310877626,
+      "build_seconds": 3.860681255000145,
+      "worst_misses": [
+        [
+          "networkx.classes.graph.Graph.add_nodes_from",
+          5683,
+          5683
+        ],
+        [
+          "networkx.classes.graph.Graph.nodes",
+          5194,
+          5194
+        ],
+        [
+          "networkx.classes.reportviews.NodeView.__init__",
+          5194,
+          5195
+        ],
+        [
+          "networkx.classes.graph.Graph.is_directed",
+          4632,
+          4632
+        ],
+        [
+          "networkx.classes.graph.Graph.add_edges_from",
+          4047,
+          4090
+        ],
+        [
+          "networkx.classes.graph.Graph.is_multigraph",
+          3931,
+          3931
+        ],
+        [
+          "networkx.classes.digraph.DiGraph.add_nodes_from",
+          3535,
+          3535
+        ],
+        [
+          "networkx.classes.graph.Graph.edges",
+          3348,
+          3348
+        ],
+        [
+          "networkx.classes.multigraph.MultiGraph.add_edges_from",
+          2768,
+          2768
+        ],
+        [
+          "networkx.classes.multigraph.MultiGraph.new_edge_key",
+          2724,
+          2724
+        ],
+        [
+          "networkx.classes.multidigraph.MultiDiGraph.add_edge",
+          2288,
+          2288
+        ],
+        [
+          "networkx.classes.graph.Graph.add_edge",
+          2271,
+          2271
+        ],
+        [
+          "networkx.classes.multidigraph.MultiDiGraph.adj",
+          2247,
+          2247
+        ],
+        [
+          "networkx.classes.digraph.DiGraph.clear",
+          2139,
+          2139
+        ],
+        [
+          "networkx.classes.multidigraph.MultiDiGraph.is_multigraph",
+          2090,
+          2090
+        ]
+      ],
+      "unmapped_items": 0,
+      "edges": 460905
+    },
+    {
+      "strategy": "function-level, all fallbacks",
+      "safe_functions": 0.9159090909090909,
+      "mean_recall": 0.9485838451734907,
+      "mean_selected": 0.2692778132216701,
+      "median_selected": 0.003113571216763863,
+      "mean_test_time": 0.27131683515192057,
+      "build_seconds": 4.623823729999913,
+      "worst_misses": [
+        [
+          "networkx.classes.filters.no_filter",
+          436,
+          437
+        ],
+        [
+          "networkx.algorithms.isomorphism.isomorphvf2.DiGraphMatcher._is_directed_matcher",
+          256,
+          256
+        ],
+        [
+          "networkx.algorithms.isomorphism.isomorphvf2.DiGraphMatcher.initialize",
+          256,
+          256
+        ],
+        [
+          "networkx.algorithms.isomorphism.isomorphvf2.DiGraphMatcher.candidate_pairs_iter",
+          241,
+          241
+        ],
+        [
+          "networkx.algorithms.isomorphism.isomorphvf2.DiGraphMatcher.syntactic_feasibility",
+          241,
+          241
+        ],
+        [
+          "networkx.algorithms.isomorphism.vf2userfunc.DiGraphMatcher.semantic_feasibility",
+          235,
+          235
+        ],
+        [
+          "networkx.algorithms.tree.distance_measures.center",
+          169,
+          169
+        ],
+        [
+          "networkx.classes.graph.Graph.neighbors",
+          98,
+          1097
+        ],
+        [
+          "networkx.classes.reportviews.NodeView._from_iterable",
+          75,
+          75
+        ],
+        [
+          "networkx.algorithms.community.community_utils.is_partition",
+          73,
+          109
+        ],
+        [
+          "networkx.classes.function.is_empty",
+          64,
+          86
+        ],
+        [
+          "networkx.classes.filters.show_edges",
+          54,
+          55
+        ],
+        [
+          "networkx.classes.function.all_neighbors",
+          53,
+          111
+        ],
+        [
+          "networkx.classes.function.set_node_attributes",
+          49,
+          769
+        ],
+        [
+          "networkx.algorithms.community.leiden.leiden_partitions",
+          48,
+          48
+        ]
+      ],
+      "unmapped_items": 0,
+      "edges": 491449
+    }
+  ]
+}

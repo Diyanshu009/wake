@@ -1,0 +1,130 @@
+import json
+import os
+import subprocess
+import sys
+
+import pytest
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+FIXTURE = os.path.join(ROOT, "tests", "fixture")
+PKG = os.path.join(FIXTURE, "demo")
+sys.path.insert(0, ROOT)
+
+from wake.analyze import ALL, Project  # noqa: E402
+from wake.select import ModuleSelector, Selector  # noqa: E402
+
+
+@pytest.fixture(scope="module")
+def project():
+    return Project(PKG)
+
+
+@pytest.fixture(scope="module")
+def trace(tmp_path_factory):
+    out = tmp_path_factory.mktemp("t") / "trace.json"
+    env = dict(os.environ, PYTHONPATH=os.pathsep.join([FIXTURE, ROOT]))
+    subprocess.run(
+        [sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", "-p", "wake.trace_plugin",
+         f"--wake-out={out}", f"--wake-root={PKG}", "demo"],
+        cwd=FIXTURE, env=env, check=True, capture_output=True,
+    )
+    data = json.loads(out.read_text())
+    data.pop("__durations__", None)
+    return data
+
+
+def test_star_reexport_respects_all(project):
+    assert project.resolve_name("demo", "shortest") == ("def", "demo.sub.algos.shortest")
+    assert project.resolve_name("demo", "hidden") is None
+
+
+def test_alias_and_relative_imports(project):
+    edges = project.edges(project.defs["demo.sub.algos.shortest"], 0)
+    assert "demo.core.helper" in edges  # `from demo.core import helper as _h`
+
+
+def test_function_local_import(project):
+    assert "demo.core.local_only" in project.edges(project.defs["demo.sub.algos.fast"], 0)
+
+
+def test_module_level_dispatch_table(project):
+    edges = project.edges(project.defs["demo.core.steiner"], 0)
+    assert {"demo.core.kou", "demo.core.mehlhorn"} <= edges
+
+
+def test_descriptor_set(project):
+    assert "demo.core.Resetter.__set__" in project.edges(project.defs["demo.core.Graph.__init__"], 0)
+
+
+def test_self_and_super(project):
+    assert "demo.core.Graph._touch" in project.edges(project.defs["demo.core.Graph.add"], 0)
+    assert "demo.core.Graph.add" in project.edges(project.defs["demo.core.Sub.add"], 0)
+
+
+def test_decorator_class_call_alias(project):
+    edges = project.edges(project.defs["demo.dispatch.dispatched"], 0)
+    assert {"demo.dispatch.Dispatcher._plain", "demo.dispatch.Dispatcher._backend"} <= edges
+
+
+def test_duplicate_definitions_are_both_kept(project):
+    assert "demo.dispatch.twice" in project.defs and "demo.dispatch.twice#2" in project.defs
+    assert "demo.dispatch.twice#2" in project.alias_group["demo.dispatch.twice"]
+
+
+def test_test_entry_includes_setup_and_fixtures(project):
+    entry = project.test_entry("demo/tests/test_demo.py::TestSub::test_add")
+    assert "demo.tests.test_demo.TestSub.setup_method" in entry
+    entry = project.test_entry("demo/tests/test_demo.py::test_graph_len")
+    assert "demo.tests.conftest.graph" in entry
+
+
+def test_selection_is_safe_on_fixture(project, trace):
+    """Every function a test really executed must select that test."""
+    items = sorted(trace)
+    sel = Selector(project, items, fallback=ALL)
+    exact = {(d.file, d.line): d.qname for lst in project.by_file.values() for d in lst}
+    checked = 0
+    for k, nodeid in enumerate(items):
+        for f, line, _ in trace[nodeid]:
+            q = exact.get((f, line)) or getattr(project.def_at(f, line), "qname", None)
+            if q is None or "tests" in f.split(os.sep):
+                continue
+            assert (sel.items_reaching(q) >> k) & 1, f"{nodeid} executed {q} but was not selected"
+            checked += 1
+    assert checked > 10
+
+
+def test_precise_selection_is_narrow(project, trace):
+    items = sorted(trace)
+    sel = Selector(project, items, fallback=0)
+    picked = sel.items_reaching("demo.core.kou")
+    names = {items[k] for k in range(len(items)) if (picked >> k) & 1}
+    assert names == {"demo/tests/test_demo.py::test_steiner[kou]", "demo/tests/test_demo.py::test_steiner[mehlhorn]"}
+
+
+def test_file_level_selects_everything_through_package_import(project, trace):
+    items = sorted(trace)
+    sel = ModuleSelector(project, items)
+    assert bin(sel.items_reaching("demo.core.kou")).count("1") == len(items)
+
+
+def test_diff_parsing_and_mapping(project):
+    from wake.cli import changed_defs, changed_lines
+    diff = """diff --git a/demo/core.py b/demo/core.py
+--- a/demo/core.py
++++ b/demo/core.py
+@@ -9,0 +10,1 @@ def kou(x):
++    x = x + 0
+@@ -18 +19 @@
+-ALGORITHMS = {}
++ALGORITHMS = {"kou": kou}
+"""
+    lines = changed_lines(diff)
+    assert lines == {"demo/core.py": {10, 19}}
+    old = os.getcwd()
+    os.chdir(FIXTURE)
+    try:
+        defs, modules = changed_defs(project, lines)
+    finally:
+        os.chdir(old)
+    assert defs == {"demo.core.kou"} and modules == {"demo.core"}

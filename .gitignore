@@ -1,0 +1,5 @@
+corpus/
+trace_*.json
+results/*/per_function.json
+__pycache__/
+.pytest_cache/
