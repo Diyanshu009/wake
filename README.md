@@ -1,6 +1,6 @@
 # wake
 
-**Timeline:** originally developed Jan–Apr 2026; rebuilt and extended in Nov 2026.
+**Timeline:** Originally developed Jan–Apr 2026. This repository is a reconstructed version, rebuilt in Nov 2026.
 
 Static test selection for Python. Point it at a package and a git diff, and it prints the pytest tests that can reach the code you changed, without running anything first.
 
@@ -80,7 +80,7 @@ Graded against per-test execution traces of networkx (10,117 tests, 2,200 functi
 Full method, per-library tables and how to reproduce them: [docs/EVALUATION.md](docs/EVALUATION.md).
 
 ## Related work
-- **NameRTS** (Wang, Pradel, Liu, arXiv:2605.25356, May 2026) is a closely related, mostly static Python test-selection technique that also uses some runtime evidence. It was evaluated on 500 commits from 10 projects. wake hasn't been compared with it yet; that comparison is the main open step.
+- **NameRTS** (Wang, Pradel, Liu, arXiv:2605.25356, May 2026) is a closely related, mostly static Python test-selection technique that also uses some runtime evidence. It was evaluated on 500 commits from 10 projects. wake was not compared with it.
 - **Legunsen et al.** (FSE 2016) studied static vs. dynamic regression test selection for Java.
 
 ## Development
