@@ -1,7 +1,5 @@
 # wake
 
-**Timeline:** Originally developed Jan–Apr 2026. This repository is a reconstructed version, rebuilt in Nov 2026.
-
 Static test selection for Python. Point it at a package and a git diff, and it prints the pytest tests that can reach the code you changed, without running anything first.
 
 ```console
@@ -102,4 +100,5 @@ tests/fixture/demo     a small package with one example of each hard case
 ## Data and licenses
 wake is MIT-licensed. `results/` and `demo/data/` contain only function and test names from networkx, jsonschema, referencing and joblib (all BSD- or MIT-licensed) with counts derived from them; no source code from those projects is included. The raw traces and the copied corpus aren't committed (they're large and reproducible with the commands above).
 
-wake was built with an AI pair programmer (Claude), which is why most commits are authored by Claude.
+## History
+Originally developed Jan–Apr 2026. The code and results in this repository are from a rebuild in November 2026, written with an AI pair programmer (Claude), which is why most commits are authored by Claude.
