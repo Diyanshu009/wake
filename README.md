@@ -1,5 +1,7 @@
 # wake
 
+**Timeline:** started Spring 2026; rebuilt and expanded in November 2026.
+
 Static test selection for Python. Point it at a package and a git diff, and it prints the pytest tests that can reach the code you changed, without running anything first.
 
 ```console
