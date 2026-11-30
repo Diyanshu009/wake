@@ -98,3 +98,7 @@ tests/fixture/demo     a small package with one example of each hard case
 
 ## Data and licenses
 wake is MIT-licensed. `results/` and `demo/data/` contain only function and test names from networkx, jsonschema, referencing and joblib (all BSD- or MIT-licensed) with counts derived from them; no source code from those projects is included. The raw traces and the copied corpus aren't committed (they're large and reproducible with the commands above).
+
+## Timeline
+- **Original development:** January–April 2026
+- **This repository:** code written in November 2026, published on GitHub on November 28, 2026
