@@ -138,3 +138,19 @@ def test_cli_impact_matches_selector():
     r = subprocess.run([sys.executable, "-m", "wake", "impact", "demo", "demo.core.kou"],
                        cwd=FIXTURE, env=dict(os.environ, PYTHONPATH=ROOT), capture_output=True, text=True, check=True)
     assert r.stdout.split() == ["demo/tests/test_demo.py::test_steiner[kou]", "demo/tests/test_demo.py::test_steiner[mehlhorn]"]
+
+
+def test_cli_fails_loudly_when_collection_breaks(tmp_path):
+    """A package whose tests can't be collected must not look like "no affected tests"."""
+    import subprocess, sys
+    pkg = tmp_path / "broken"
+    (pkg / "tests").mkdir(parents=True)
+    (pkg / "__init__.py").write_text("def f():\n    return 1\n")
+    (pkg / "tests" / "__init__.py").write_text("")
+    (pkg / "tests" / "test_x.py").write_text("import module_that_does_not_exist\n\ndef test_x():\n    pass\n")
+    r = subprocess.run([sys.executable, "-m", "wake", "impact", str(pkg), "broken.f"],
+                       capture_output=True, text=True,
+                       env={**__import__("os").environ, "PYTHONPATH": str(__import__("pathlib").Path(__file__).resolve().parents[1])})
+    assert r.returncode == 2
+    assert "collection failed" in r.stderr
+    assert r.stdout.strip() == ""

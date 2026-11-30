@@ -48,7 +48,7 @@ Same pipeline on three more packages installed in the environment. jsonschema an
 cp -r $(python -c "import networkx, os; print(os.path.dirname(networkx.__file__))") corpus/
 cd corpus && PYTHONPATH=.:.. python -m pytest --rootdir=. -p wake.trace_plugin --wake-out=../trace_networkx.json --wake-root=networkx networkx
 cd .. && python experiments/evaluate.py corpus/networkx trace_networkx.json results/networkx
-python -m pytest tests/        # 21 tests: resolution rules on a fixture package, plus the CLI end to end
+python -m pytest tests/        # 22 tests: resolution rules on a fixture package, plus the CLI end to end
 ```
 Measured with networkx 3.7 on Python 3.13, 2 vCPU.
 

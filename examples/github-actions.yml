@@ -10,9 +10,10 @@ jobs:
         with: { fetch-depth: 0 }            # wake needs the base commit to diff against
       - uses: actions/setup-python@v5
         with: { python-version: "3.13" }
-      - run: pip install -e . pytest wake-tia
+      - run: pip install -e . pytest git+https://github.com/Diyanshu009/wake   # not on PyPI
       - name: Select tests
         run: |
+          # wake exits 2 if pytest can't collect the tests, which fails this step instead of running nothing
           wake select mypkg --base origin/${{ github.base_ref }} > selected.txt
           echo "Selected $(wc -l < selected.txt) tests"
       - name: Run selected tests

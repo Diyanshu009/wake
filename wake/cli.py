@@ -63,7 +63,17 @@ def collect_items(pkg_dir: str) -> list[str]:
     r = subprocess.run([sys.executable, "-m", "pytest", "--collect-only", "-q", "-p", "no:cacheprovider",
                         f"--rootdir={parent}", os.path.basename(os.path.abspath(pkg_dir))],
                        capture_output=True, text=True, cwd=parent)
-    return sorted(line for line in r.stdout.splitlines() if "::" in line)
+    items = sorted(line for line in r.stdout.splitlines() if "::" in line)
+    # pytest exits 5 when it collects nothing, and non-zero on collection errors. Either way an empty
+    # or partial list would read as "no affected tests", and a CI job would skip tests it needed.
+    if r.returncode not in (0, 5) or not items:
+        tail = "\n".join((r.stdout + r.stderr).strip().splitlines()[-15:])
+        raise CollectionError(f"pytest collection failed (exit {r.returncode}) in {parent}:\n{tail}")
+    return items
+
+
+class CollectionError(RuntimeError):
+    """pytest could not collect the package's tests, so no selection can be trusted."""
 
 
 def main(argv=None):
@@ -80,7 +90,11 @@ def main(argv=None):
     a = ap.parse_args(argv)
 
     project = Project(a.pkg)
-    items = collect_items(a.pkg)
+    try:
+        items = collect_items(a.pkg)
+    except CollectionError as e:
+        print(f"wake: {e}", file=sys.stderr)
+        return 2
     sel = Selector(project, items, fallback=0 if a.precise else ALL)
 
     if a.cmd == "impact":
