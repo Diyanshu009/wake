@@ -154,3 +154,41 @@ def test_cli_fails_loudly_when_collection_breaks(tmp_path):
     assert r.returncode == 2
     assert "collection failed" in r.stderr
     assert r.stdout.strip() == ""
+
+
+def _src_layout_repo(tmp_path):
+    """A git repo with the fixture package under src/, and one committed change to demo.core.kou."""
+    import shutil
+    src = tmp_path / "repo" / "src"
+    shutil.copytree(PKG, src / "demo")
+    git = lambda *a: subprocess.run(["git", "-c", "user.email=t@t", "-c", "user.name=t", *a],
+                                    cwd=tmp_path / "repo", check=True, capture_output=True)
+    git("init", "-q")
+    git("add", "-A")
+    git("commit", "-qm", "base")
+    core = src / "demo" / "core.py"
+    text = core.read_text()
+    assert "def kou(" in text
+    head, rest = text.split("def kou(", 1)
+    sig, body = rest.split("\n", 1)
+    core.write_text(head + "def kou(" + sig + "\n    _unused = 1\n" + body)
+    return src
+
+
+def test_cli_select_from_a_subdirectory_of_the_repo(tmp_path):
+    # Regression: git prints diff paths relative to the repo root; they were resolved against the
+    # working directory, so running from src/ (the package's parent) silently selected no tests.
+    src = _src_layout_repo(tmp_path)
+    r = subprocess.run([sys.executable, "-m", "wake", "select", "demo", "--base", "HEAD"],
+                       cwd=src, env=dict(os.environ, PYTHONPATH=ROOT), capture_output=True, text=True, check=True)
+    assert r.stdout.split() == ["demo/tests/test_demo.py::test_steiner[kou]", "demo/tests/test_demo.py::test_steiner[mehlhorn]"]
+
+
+def test_cli_select_fails_loudly_on_a_bad_base(tmp_path):
+    # Regression: a failed `git diff` (here a mistyped branch) used to read as "nothing changed".
+    src = _src_layout_repo(tmp_path)
+    r = subprocess.run([sys.executable, "-m", "wake", "select", "demo", "--base", "no-such-branch"],
+                       cwd=src, env=dict(os.environ, PYTHONPATH=ROOT), capture_output=True, text=True)
+    assert r.returncode == 2
+    assert r.stdout == ""
+    assert "git diff no-such-branch failed" in r.stderr

@@ -40,7 +40,8 @@ def changed_defs(project: Project, changes: dict[str, set[int]]) -> tuple[set[st
     module-level changes; those modules are returned separately (handled conservatively)."""
     defs, modules = set(), set()
     for path, lines in changes.items():
-        rel = os.path.relpath(os.path.abspath(path), project.base)
+        # realpath on both sides: git reports the repository root with symlinks resolved
+        rel = os.path.relpath(os.path.realpath(path), os.path.realpath(project.base))
         if not rel.endswith(".py"):
             continue
         mod = project.module_for_file(rel)
@@ -76,6 +77,28 @@ class CollectionError(RuntimeError):
     """pytest could not collect the package's tests, so no selection can be trusted."""
 
 
+class DiffError(RuntimeError):
+    """git could not produce the diff, so no selection can be trusted."""
+
+
+def git_changes(pkg_dir: str, base: str) -> dict[str, set[int]]:
+    """Changed lines under pkg_dir since `base`, keyed by absolute path.
+
+    git prints paths relative to the repository root, not to the current directory, so they are
+    joined to the root here. Resolving them against the working directory instead silently drops
+    every change when wake runs from a subdirectory (e.g. a src/ layout), and a failed `git diff`
+    (a mistyped --base) would also read as "nothing changed"; both would skip tests in CI."""
+    pkg = os.path.abspath(pkg_dir)
+    top = subprocess.run(["git", "rev-parse", "--show-toplevel"], cwd=pkg, capture_output=True, text=True)
+    if top.returncode != 0:
+        raise DiffError(f"{pkg} is not inside a git repository: {top.stderr.strip()}")
+    r = subprocess.run(["git", "diff", "-U0", base, "--", "."], cwd=pkg, capture_output=True, text=True)
+    if r.returncode != 0:
+        raise DiffError(f"git diff {base} failed: {r.stderr.strip()}")
+    root = top.stdout.strip()
+    return {os.path.join(root, p): lines for p, lines in changed_lines(r.stdout).items()}
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="wake", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -100,8 +123,12 @@ def main(argv=None):
     if a.cmd == "impact":
         targets, modules = {a.qualname}, set()
     else:
-        diff = subprocess.run(["git", "diff", "-U0", a.base, "--", a.pkg], capture_output=True, text=True).stdout
-        targets, modules = changed_defs(project, changed_lines(diff))
+        try:
+            changes = git_changes(a.pkg, a.base)
+        except DiffError as e:
+            print(f"wake: {e}", file=sys.stderr)
+            return 2
+        targets, modules = changed_defs(project, changes)
 
     if modules:  # module-level code changed: anything importing it may be affected
         print(f"# module-level change in {', '.join(sorted(modules))}: selecting all tests", file=sys.stderr)
